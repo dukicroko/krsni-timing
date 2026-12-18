@@ -1,11 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { en } from '../src/i18n/en';
 
+test.use({ timezoneId: 'Europe/Zagreb' });
+
 test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   page,
   browser,
 }) => {
   const name = 'Mosor DH ' + crypto.randomUUID().slice(0, 8);
+  // It is already July 15 in Zagreb, even though it is still July 14 in UTC.
+  await page.clock.setFixedTime(new Date('2026-07-14T22:30:00Z'));
   await page.goto('/new/2/qualification/start');
   await page.getByLabel(en.name).fill(name);
   await page.getByText(en.custom, { exact: true }).click();
@@ -13,6 +17,7 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await page.getByRole('button', { name: en.create }).click();
 
   await expect(page.getByText(en.saved)).toBeVisible();
+  await expect(page.locator('time')).toHaveAttribute('datetime', '2026-07-15');
   await expect(page.getByText('Your station · Start')).toBeVisible();
   const joinCode = await page.getByRole('status', { name: en.joinCode }).innerText();
   await page.getByRole('button', { name: en.revealCode }).click();
@@ -29,10 +34,13 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await expect(second.getByRole('button', { name: en.revealCode })).toHaveCount(0);
 
   // The first phone changes the interval while the second phone has stale data.
+  await page.clock.setFixedTime(new Date('2026-07-16T10:00:00Z'));
   await page.getByRole('button', { name: en.edit }).click();
+  await expect(page.locator('input[type=date]')).toHaveCount(0);
   await page.getByText('30 s', { exact: true }).click();
   await page.getByRole('button', { name: en.save }).click();
   await expect(page.getByText('Start interval · 30 s')).toBeVisible();
+  await expect(page.locator('time')).toHaveAttribute('datetime', '2026-07-15');
 
   await second.getByRole('button', { name: en.edit }).click();
   await second.getByLabel(en.organizerCode).fill(joinCode);

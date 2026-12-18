@@ -27,7 +27,7 @@ export function DetailsForm({ initial, onSave }: Props) {
     const data = new FormData(event.currentTarget);
     const details = {
       name: String(data.get('name')).trim(),
-      date: String(data.get('date')),
+      date: initial?.date ?? today(),
       intervalSeconds: interval === 'custom' ? Number(data.get('seconds')) : interval,
     };
     if (!isRaceDetails(details)) return setError('invalid');
@@ -53,17 +53,6 @@ export function DetailsForm({ initial, onSave }: Props) {
           maxLength={80}
           defaultValue={initial?.name}
           placeholder={t.nameHint}
-        />
-      </label>
-      <label>
-        {t.date}
-        <input
-          type="date"
-          name="date"
-          min="0001-01-01"
-          max="9999-12-31"
-          required
-          defaultValue={initial?.date ?? today()}
         />
       </label>
       <fieldset>

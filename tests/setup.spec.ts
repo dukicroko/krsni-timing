@@ -29,7 +29,7 @@ for (const [format, station] of [
     await expect(page).toHaveURL(solo ? `/new/1/${format}` : `/new/2/${format}/${station}`);
     await expect(page.getByRole('heading', { name: en.details, level: 1 })).toBeVisible();
     await expect(page.getByLabel(en.name)).toBeVisible();
-    await expect(page.locator('input[type=date]')).toBeVisible();
+    await expect(page.locator('input[type=date]')).toHaveCount(0);
     await expect(page.getByRole('radio', { name: '60 s' })).toBeChecked();
     await expect(page.getByRole('radio', { name: '30 s' })).not.toBeChecked();
     await expect(page.getByRole('radio', { name: en.custom })).not.toBeChecked();

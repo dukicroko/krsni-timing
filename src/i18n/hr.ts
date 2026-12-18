@@ -34,7 +34,6 @@ export const hr: typeof en = {
   details: 'Detalji događaja',
   name: 'Naziv događaja',
   nameHint: 'npr. Mosor DH',
-  date: 'Datum',
   interval: 'Razmak između startova',
   custom: 'Prilagodi',
   seconds: 'Razmak u sekundama (1–3600)',
@@ -43,7 +42,7 @@ export const hr: typeof en = {
   create: 'Izradi događaj',
   save: 'Spremi promjene',
   cancel: 'Odustani',
-  invalid: 'Unesi naziv, ispravan datum i cijeli broj sekundi od 1 do 3600.',
+  invalid: 'Unesi naziv i cijeli broj sekundi od 1 do 3600.',
 
   search: 'Pretraži utrke',
   empty: 'Još nema utrka',

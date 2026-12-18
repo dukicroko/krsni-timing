@@ -32,7 +32,6 @@ export const en = {
   details: 'Event details',
   name: 'Event name',
   nameHint: 'e.g. Mosor DH',
-  date: 'Date',
   interval: 'Start interval',
   custom: 'Custom',
   seconds: 'Interval in seconds (1–3600)',
@@ -41,7 +40,7 @@ export const en = {
   create: 'Create event',
   save: 'Save changes',
   cancel: 'Cancel',
-  invalid: 'Enter an event name, a valid date and a whole number of seconds from 1 to 3600.',
+  invalid: 'Enter an event name and a whole number of seconds from 1 to 3600.',
 
   search: 'Search races',
   empty: 'No races yet',
