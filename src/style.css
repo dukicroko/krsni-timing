@@ -30,7 +30,8 @@ button:disabled {
 svg {
   flex-shrink: 0;
 }
-:focus-visible {
+/* The route change focuses main for screen readers. Only controls need a ring. */
+:focus-visible:not(main) {
   outline: 3px solid white;
   outline-offset: 4px;
 }
