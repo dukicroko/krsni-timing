@@ -22,7 +22,9 @@ npm run db:setup
 npm run dev
 ```
 
-Open the URL Vite prints. The database lives under `.wrangler/` and survives restarts. Run `npm run db:setup` again after pulling new migrations. The checked-in configuration is for local development.
+Open the URL Vite prints. The database lives under `.wrangler/` and survives restarts. Run `npm run db:setup` again after pulling new migrations.
+
+The default configuration uses local storage for D1. See [Deploy the test site](docs/staging.md) to connect two phones over the internet using a separate Cloudflare Worker and D1 database.
 
 ## Try it with two volunteers
 

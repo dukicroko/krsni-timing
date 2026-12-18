@@ -1,4 +1,4 @@
-CREATE TABLE races (
+CREATE TABLE IF NOT EXISTS races (
   id TEXT PRIMARY KEY NOT NULL,
   name TEXT NOT NULL,
   date TEXT NOT NULL,
@@ -7,7 +7,6 @@ CREATE TABLE races (
   station TEXT NOT NULL CHECK (station IN ('start', 'finish', 'solo')),
   interval_seconds INTEGER NOT NULL CHECK (interval_seconds > 0),
 
-  -- Separate roles so an invited timekeeper cannot edit or delete the event.
   organizer_hash TEXT NOT NULL,
   owner_hash TEXT NOT NULL,
   join_code TEXT UNIQUE,

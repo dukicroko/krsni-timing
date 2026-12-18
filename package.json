@@ -10,6 +10,7 @@
     "dev": "vite",
     "db:setup": "wrangler d1 migrations apply DB --local",
     "build": "tsc --noEmit && vite build",
+    "build:staging": "CLOUDFLARE_ENV=staging npm run check",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
