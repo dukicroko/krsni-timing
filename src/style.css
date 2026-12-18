@@ -116,7 +116,7 @@ h2 {
   font-weight: 600;
   color: #d3d0c8;
 }
-.page .back {
+.page > .back {
   margin: 1rem 0 -0.75rem;
 }
 .back:hover,

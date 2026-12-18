@@ -28,8 +28,8 @@ The default configuration uses local storage for D1. See [Deploy the test site](
 
 ## Try it with two volunteers
 
-1. Choose **Two phones → Race → Qualification + Final → Start**. Pick a name, date and interval. The default is 60 seconds. You can also choose 30 or enter a custom value.
-2. Open the same site in a private browser window. Select **Join with code** and enter the station code. The second window should show **Finish**. The invite link and QR code also work when both devices can reach the same URL.
+1. Choose **Two phones → Race → Qualification + Final → Start**. Pick a name and a start interval. The default is 60 seconds. You can also choose 30 or enter a custom value. The event keeps the creating phone's local date, even after later edits.
+2. Tap **Share link** to send the invite to the second phone, or tap the QR code to enlarge it for scanning. The second phone should join **Finish**. To test in a private browser window, select **Join with code** and enter the station code.
 3. Find the event under **Races**. Try editing with the station code, then with the organizer code. Only the organizer code unlocks editing.
 
 The interface starts in English. Select **HR** to switch to Croatian. The browser remembers the choice.
@@ -38,12 +38,12 @@ The interface starts in English. Select **HR** to switch to Croatian. The browse
 
 Event names, dates and setup details are public. Keep personal information out of event names.
 
-| Access            | What it allows                                            |
-| ----------------- | --------------------------------------------------------- |
-| Visitor           | Browse races and create a new event                       |
-| Station code      | Join the other station for one event                      |
-| Organizer code    | Edit the name, date and interval, and retrieve the invite |
-| Creator's browser | Edit and permanently delete the event after confirmation  |
+| Access            | What it allows                                           |
+| ----------------- | -------------------------------------------------------- |
+| Visitor           | Browse races and create a new event                      |
+| Station code      | Join the other station for one event                     |
+| Organizer code    | Edit the name and interval, and retrieve the invite      |
+| Creator's browser | Edit and permanently delete the event after confirmation |
 
 The station and organizer codes are separate eight-character combinations of uppercase letters and digits. Save the organizer code privately. Only the creating browser receives the deletion token. Clearing site data removes it.
 
