@@ -37,6 +37,15 @@ for (const [format, station] of [
   });
 }
 
+test('the one-phone hint fits below the activity choices without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/new/1');
+  const hint = page.getByText(en.soloHint);
+  await expect(hint).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(hint).toBeInViewport({ ratio: 1 });
+});
+
 test('Croatian stays selected after reloading on a narrow phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
