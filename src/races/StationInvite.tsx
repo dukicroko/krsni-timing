@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowLeft, Check, Flag, Maximize2, Share2 } from 'lucide-react';
+import { ArrowLeft, Check, Maximize2, Share2 } from 'lucide-react';
 import { useLanguage } from '../i18n/language';
 import { useClipboard } from './useClipboard';
 import './invitation.css';
@@ -13,7 +13,7 @@ function ShareLink({ link }: { link: string }) {
   async function share() {
     if (navigator.share) {
       try {
-        await navigator.share({ url: link });
+        await navigator.share({ title: document.title, url: link });
         return;
       } catch (error) {
         // Closing the share sheet should leave the clipboard untouched.
@@ -74,22 +74,17 @@ export function StationInvite({ code, station }: Props) {
         </span>
       </button>
       <ShareLink link={link} />
-      <div className="flex flex-wrap items-center justify-between gap-1">
-        <span className="muted">
-          {t.joinCode} · {t[station]}
-        </span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="muted text-balance">{t.manualJoin}</span>
         <output className="code text-gold select-all" aria-label={t.joinCode}>
           {code}
         </output>
       </div>
       <dialog ref={dialog} className="qr-dialog" aria-label={t.invite} aria-describedby="scan-hint">
-        <header className="flex items-center justify-between gap-3">
+        <header>
           <button className="back" onClick={() => dialog.current?.close()}>
             <ArrowLeft size={20} /> {t.back}
           </button>
-          <span className="flex items-center gap-2 font-semibold text-gold">
-            <Flag size={18} /> {t[station]}
-          </span>
         </header>
         <div className="qr-large">
           <QRCodeSVG value={link} size={640} marginSize={4} title={t.joinCode} />

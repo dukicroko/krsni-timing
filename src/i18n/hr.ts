@@ -29,7 +29,6 @@ export const hr: typeof en = {
   solo: 'Start i cilj',
   startHint: 'Na vrhu sam',
   finishHint: 'Na dnu sam',
-  shareHint: 'Podijeli poveznicu ili QR kod za drugu stanicu.',
 
   details: 'Detalji događaja',
   name: 'Naziv događaja',
@@ -65,6 +64,7 @@ export const hr: typeof en = {
   scanFinish: 'Neka mjeritelj na cilju skenira ovaj QR kod ili mu pošalji poveznicu za poziv.',
   back: 'Natrag',
   joinCode: 'Kod stanice',
+  manualJoin: 'Ili neka ručno unese kod:',
   codeHint: 'Unesi kod od 8 znakova koji ti je poslao organizator.',
   unlock: 'Otključaj uređivanje',
   joinAction: 'Pridruži se stanici',

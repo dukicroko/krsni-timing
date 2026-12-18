@@ -18,7 +18,7 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
 
   await expect(page.getByText(en.saved)).toBeVisible();
   await expect(page.locator('time')).toHaveAttribute('datetime', '2026-07-15');
-  await expect(page.getByText('Your station · Start')).toBeVisible();
+  await expect(page.getByText('Your station: Start')).toBeVisible();
   const joinCode = await page.getByRole('status', { name: en.joinCode }).innerText();
   await page.getByRole('button', { name: en.revealCode }).click();
   const privateCode = await page.getByRole('status', { name: en.organizerCode }).innerText();
@@ -29,7 +29,7 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await second.getByRole('link', { name: en.join }).click();
   await second.getByLabel(en.joinCode).fill(joinCode.toLowerCase());
   await second.getByRole('button', { name: en.joinAction }).click();
-  await expect(second.getByText('Your station · Finish')).toBeVisible();
+  await expect(second.getByText('Your station: Finish')).toBeVisible();
   await expect(second.getByText('Start interval · 45 s')).toBeVisible();
   await expect(second.getByRole('button', { name: en.revealCode })).toHaveCount(0);
 

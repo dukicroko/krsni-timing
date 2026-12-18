@@ -76,7 +76,7 @@ export function RacePage() {
             {state?.station && <p className="eyebrow">{t.joined}</p>}
             {station && (
               <h2>
-                {t.station} · {t[station]}
+                {t.station}: {t[station]}
               </h2>
             )}
             <div className="flex flex-wrap justify-between gap-2">

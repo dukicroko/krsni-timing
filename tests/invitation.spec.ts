@@ -19,9 +19,12 @@ test.afterEach(async ({ page }) => {
   await expect(page).toHaveURL('/races');
 });
 
-test('Start can copy the organizer code and share only the Finish invite', async ({ page }) => {
+test('Start can copy the organizer code and share the Finish invite without it', async ({
+  page,
+}) => {
   const link = await createInvite(page, 'start');
   await expect(page.getByText(en.inviteFinish)).toBeVisible();
+  await expect(page.getByText(en.manualJoin)).toBeVisible();
   await expect(page.getByText(en.rememberCode)).toBeVisible();
   const copy = page.getByRole('button', { name: en.copyCode });
   await expect(copy).toHaveCount(0);
@@ -36,14 +39,17 @@ test('Start can copy the organizer code and share only the Finish invite', async
     navigator.share = async (data) => sessionStorage.setItem('share', JSON.stringify(data));
   });
   await page.getByRole('button', { name: en.shareLink }).click();
-  expect(await page.evaluate(() => sessionStorage.getItem('share'))).toBe(
-    JSON.stringify({ url: link }),
-  );
+  const title = 'Kršni Timing by Gaserska Škola';
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+  const shared = await page.evaluate(() => sessionStorage.getItem('share'));
+  expect(JSON.parse(shared ?? 'null')).toEqual({ title, url: link });
 
   const preview = page.getByRole('button', { name: en.enlargeQr });
   await preview.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(en.scanFinish)).toBeVisible();
+  await expect(dialog.getByText(en.finish, { exact: true })).toHaveCount(0);
   await page.evaluate(() => {
     navigator.share = async () => {
       throw new DOMException('Canceled', 'AbortError');
@@ -75,6 +81,7 @@ test('Finish can invite Start via the clipboard or manual copy', async ({ page }
   await expect(page.getByText(en.copyManually)).toBeVisible();
   await page.getByRole('button', { name: 'Hrvatski' }).click();
   await expect(page.getByText(hr.inviteStart)).toBeVisible();
+  await expect(page.getByText(hr.manualJoin)).toBeVisible();
   await page.getByRole('button', { name: hr.enlargeQr }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(hr.scanStart)).toBeVisible();

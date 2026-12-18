@@ -7,7 +7,6 @@ import {
   ListOrdered,
   QrCode,
   RefreshCw,
-  Share2,
   Smartphone,
   TabletSmartphone,
   Trophy,
@@ -36,7 +35,7 @@ type StepProps = {
   back?: { to: string; label: string };
   title: string;
   children: ReactNode;
-  footer: ReactNode;
+  footer?: ReactNode;
 };
 
 function Step({ back, title, children, footer }: StepProps) {
@@ -138,16 +137,7 @@ export function Setup() {
   const previous = choice === 'training' ? base : base + '/race';
   if (!solo && !station) {
     return (
-      <Step
-        title={t.whichStation}
-        back={{ to: previous, label: t.two + ' / ' + t[choice] }}
-        footer={
-          <p className="step-hint">
-            <Share2 />
-            {t.shareHint}
-          </p>
-        }
-      >
+      <Step title={t.whichStation} back={{ to: previous, label: t.two + ' / ' + t[choice] }}>
         <Choice to={formatPath + '/start'} icon={Flag} title={t.start} hint={t.startHint} />
         <Choice
           to={formatPath + '/finish'}

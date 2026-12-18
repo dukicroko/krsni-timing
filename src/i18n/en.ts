@@ -27,7 +27,6 @@ export const en = {
   solo: 'Start and finish',
   startHint: 'I’m at the top',
   finishHint: 'I’m at the bottom',
-  shareHint: 'Share the other station with a link or QR code.',
 
   details: 'Event details',
   name: 'Event name',
@@ -63,6 +62,7 @@ export const en = {
   scanFinish: 'Have the guy at the finish line scan this QR code or send him the invite link',
   back: 'Back',
   joinCode: 'Station code',
+  manualJoin: 'Or have him manually enter the code:',
   codeHint: 'Enter the 8-character code from the organizer.',
   unlock: 'Unlock editing',
   joinAction: 'Join station',
