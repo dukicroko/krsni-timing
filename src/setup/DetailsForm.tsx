@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from 'react';
+import { useState, type KeyboardEvent, type SubmitEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { errorKey } from '../api';
 import { useLanguage } from '../i18n/language';
@@ -15,6 +15,18 @@ function today() {
   return new Date(localTime).toISOString().slice(0, 10);
 }
 
+function dismissOnEnter(event: KeyboardEvent<HTMLInputElement>) {
+  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+  event.preventDefault();
+  event.currentTarget.blur();
+}
+
+// Some phone keyboards submit the form without a keydown. Only the button saves.
+function dismissOnSubmit(event: SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
+  event.currentTarget.querySelector<HTMLInputElement>('input:focus')?.blur();
+}
+
 export function DetailsForm({ initial, onSave }: Props) {
   const { t } = useLanguage();
   const seconds = initial?.intervalSeconds ?? 60;
@@ -22,11 +34,11 @@ export function DetailsForm({ initial, onSave }: Props) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<keyof typeof t>();
 
-  async function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  async function save(form: HTMLFormElement | null) {
+    if (!form?.reportValidity()) return;
+    const data = new FormData(form);
     const details = {
-      name: String(data.get('name')).trim(),
+      name: String(data.get('eventTitle')).trim(),
       date: initial?.date ?? today(),
       intervalSeconds: interval === 'custom' ? Number(data.get('seconds')) : interval,
     };
@@ -44,11 +56,14 @@ export function DetailsForm({ initial, onSave }: Props) {
   }
 
   return (
-    <form className="panel grid gap-5" onSubmit={submit}>
+    <form className="panel grid gap-5" autoComplete="off" noValidate onSubmit={dismissOnSubmit}>
       <label>
         {t.name}
         <input
-          name="name"
+          name="eventTitle"
+          autoComplete="off"
+          enterKeyHint="done"
+          onKeyDown={dismissOnEnter}
           required
           maxLength={80}
           defaultValue={initial?.name}
@@ -78,6 +93,8 @@ export function DetailsForm({ initial, onSave }: Props) {
             <input
               type="number"
               inputMode="numeric"
+              enterKeyHint="done"
+              onKeyDown={dismissOnEnter}
               name="seconds"
               min={1}
               max={3600}
@@ -89,7 +106,12 @@ export function DetailsForm({ initial, onSave }: Props) {
         <p className="muted mt-2">{t.guide}</p>
       </fieldset>
       {error && <p role="alert">{t[error]}</p>}
-      <button className="primary" disabled={pending}>
+      <button
+        type="button"
+        className="primary"
+        disabled={pending}
+        onClick={(event) => save(event.currentTarget.form)}
+      >
         {initial ? t.save : t.create}
         <ArrowRight />
       </button>

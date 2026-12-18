@@ -37,6 +37,40 @@ for (const [format, station] of [
   });
 }
 
+test('Done dismisses event fields and only the create button saves', async ({ page }) => {
+  const requests: string[] = [];
+  await page.route('**/api/races', (route) => {
+    requests.push(route.request().method());
+    return route.fulfill({ status: 503 });
+  });
+  await page.goto('/new/1/single');
+  const name = page.getByLabel(en.name);
+  const create = page.getByRole('button', { name: en.create });
+  await expect(name).toHaveAttribute('enterkeyhint', 'done');
+  await expect(name).toHaveAttribute('autocomplete', 'off');
+  await name.fill('Šuma DH');
+  await name.press('Enter');
+  await expect(name).not.toBeFocused();
+  await expect(name).toHaveValue('Šuma DH');
+
+  // A virtual keyboard can submit directly without firing a key event.
+  await name.focus();
+  await page.locator('form').evaluate((form: HTMLFormElement) => form.requestSubmit());
+  await expect(name).not.toBeFocused();
+
+  await page.getByText(en.custom, { exact: true }).click();
+  const seconds = page.getByLabel(en.seconds);
+  await seconds.fill('45');
+  await seconds.press('Enter');
+  await expect(seconds).not.toBeFocused();
+  await expect(seconds).toHaveValue('45');
+  expect(requests).toEqual([]);
+
+  await create.press('Enter');
+  await expect(page.getByRole('alert')).toHaveText(en.failed);
+  expect(requests).toEqual(['POST']);
+});
+
 test('the one-phone hint fits below the activity choices without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/new/1');

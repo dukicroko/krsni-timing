@@ -50,7 +50,11 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await second.getByRole('button', { name: en.unlock }).click();
   await expect(second.getByRole('radio', { name: '30 s' })).toBeChecked();
   const updated = name + ' Final';
-  await second.getByLabel(en.name).fill(updated);
+  const eventName = second.getByLabel(en.name);
+  await eventName.fill(updated);
+  await eventName.press('Enter');
+  await expect(eventName).not.toBeFocused();
+  await expect(eventName).toHaveValue(updated);
   await second.getByRole('button', { name: en.save }).click();
   await expect(second.getByRole('heading', { name: updated })).toBeVisible();
   await expect(second.getByRole('button', { name: en.remove })).toHaveCount(0);
