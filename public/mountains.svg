@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="200" viewBox="0 0 820 200" fill="none">
+  <defs>
+    <linearGradient id="stone">
+      <stop stop-color="#f8d883" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#ebdfc3"/>
+      <stop offset=".72" stop-color="#ebdfc3"/>
+      <stop offset="1" stop-color="#f8d883" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#df9e16"/>
+      <stop offset=".28" stop-color="#ffce46"/>
+      <stop offset=".64" stop-color="#ffda62"/>
+      <stop offset="1" stop-color="#e7ac1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Contours sweeping down from the two main peaks. -->
+  <g stroke="url(#stone)" stroke-width="1.4">
+    <path opacity=".2" d="M0 130 C70 118 139 68 189 73 S245 138 349 123 C431 111 478 54 512 46 S600 109 690 107 Q758 107 820 132"/>
+    <path opacity=".43" d="M0 146 C77 129 123 82 177 84 S224 143 308 142 C382 141 386 111 454 104 S506 47 553 68 S623 120 686 125 S778 154 820 168"/>
+    <path opacity=".3" d="M0 159 C62 145 121 97 164 98 S220 158 299 155 S393 117 459 116 S531 74 562 80 C616 91 625 130 694 140 S783 178 820 184"/>
+    <path opacity=".39" d="M0 181 C62 163 106 120 155 121 S207 168 281 169 C365 170 378 136 456 131 S529 92 581 96 S651 143 700 152 S767 187 820 195"/>
+    <path opacity=".17" d="M8 200 C85 177 100 149 146 150 S209 189 270 190 S395 146 453 146 S571 108 618 115 S662 157 712 165 Q745 172 789 200"/>
+    <path opacity=".29" d="M197 85 Q241 70 245 37 Q267 94 362 92 M309 170 Q425 163 493 140 T638 118 M571 82 Q607 104 654 43 Q683 91 750 94"/>
+  </g>
+
+  <!-- Warm light catching the crest and its spurs. -->
+  <path fill="url(#gold)" d="M0 104 L73 73 88 75 115 63 146 69 196 50 245 23 269 36 279 37 310 56 333 52 372 64 417 40 430 36 455 20 478 25 515 2 551 22 572 28 603 49 645 33 658 33 713 61 735 56 820 94
+    L735 63 711 68 654 40 609 54 631 69 570 35 549 29 515 10 476 43 442 65 402 83 439 62 471 38 493 20 480 32 457 28 433 43 420 47 382 67 403 77 332 59 309 63 277 44 267 44 245 31 200 56 146 76 116 70 89 81 74 79 Z"/>
+  <path fill="#fff3cd" d="M245 28 L242 36 247 41 240 48 244 47 237 60 216 78 240 59 247 47 251 44 245 37 249 32 Z
+    M515 9 L505 19 507 24 492 30 509 26 519 38 511 23 Z
+    M420 45 L407 54 432 43 445 40 455 27 Z M646 39 L636 48 616 53 637 51 650 39 Z"/>
+</svg>
