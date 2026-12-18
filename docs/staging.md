@@ -23,7 +23,9 @@ In [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages
 | Deploy command                         | `npx wrangler deploy`   |
 | Builds for other branches              | Off                     |
 
-Cloudflare calls the branch that updates a Worker's live URL its **production branch**. This Worker serves the test site. Update its branch setting when moving on from the setup branch.
+Cloudflare calls the branch that updates a Worker's live URL its **production branch**. For this test Worker, open **Settings → Build → Branch control**, select `feature/event-setup`, turn off preview builds and save. Update this setting when moving on from the setup branch.
+
+If the first build fails with `ENOENT` for `/opt/buildhome/repo/package.json`, check the branch and commit in the build details. Cloudflare may have selected the repository's default branch during import. Keep the root directory at `/` and push a new commit to the selected branch. Check that the new build shows the same commit as GitHub.
 
 The build runs the project checks and selects the staging environment before Vite generates the deployment configuration. Wrangler reads that configuration when it deploys. Keep the Git connection and build token in Cloudflare.
 
