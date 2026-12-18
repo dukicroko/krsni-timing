@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test';
+import { en } from '../src/i18n/en';
+
+test('a timekeeper joins, an organizer edits and the creator deletes', async ({
+  page,
+  browser,
+}) => {
+  const name = 'Mosor DH ' + crypto.randomUUID().slice(0, 8);
+  await page.goto('/new/2/qualification/start');
+  await page.getByLabel(en.name).fill(name);
+  await page.getByText(en.custom, { exact: true }).click();
+  await page.getByLabel(en.seconds).fill('45');
+  await page.getByRole('button', { name: en.create }).click();
+
+  await expect(page.getByText(en.saved)).toBeVisible();
+  await expect(page.getByText('Your station · Start')).toBeVisible();
+  const joinCode = await page.getByRole('status', { name: en.joinCode }).innerText();
+  await page.getByRole('button', { name: en.revealCode }).click();
+  const privateCode = await page.getByRole('status', { name: en.organizerCode }).innerText();
+
+  // A separate browser context has none of the creator's local storage.
+  const second = await browser.newPage();
+  await second.goto('/');
+  await second.getByRole('link', { name: en.join }).click();
+  await second.getByLabel(en.joinCode).fill(joinCode.toLowerCase());
+  await second.getByRole('button', { name: en.joinAction }).click();
+  await expect(second.getByText('Your station · Finish')).toBeVisible();
+  await expect(second.getByText('Start interval · 45 s')).toBeVisible();
+  await expect(second.getByRole('button', { name: en.revealCode })).toHaveCount(0);
+
+  // The first phone changes the interval while the second phone has stale data.
+  await page.getByRole('button', { name: en.edit }).click();
+  await page.getByText('30 s', { exact: true }).click();
+  await page.getByRole('button', { name: en.save }).click();
+  await expect(page.getByText('Start interval · 30 s')).toBeVisible();
+
+  await second.getByRole('button', { name: en.edit }).click();
+  await second.getByLabel(en.organizerCode).fill(joinCode);
+  await second.getByRole('button', { name: en.unlock }).click();
+  await expect(second.getByRole('alert')).toHaveText(en.wrongCode);
+  await second.getByLabel(en.organizerCode).fill(privateCode);
+  await second.getByRole('button', { name: en.unlock }).click();
+  await expect(second.getByRole('radio', { name: '30 s' })).toBeChecked();
+  const updated = name + ' Final';
+  await second.getByLabel(en.name).fill(updated);
+  await second.getByRole('button', { name: en.save }).click();
+  await expect(second.getByRole('heading', { name: updated })).toBeVisible();
+  await expect(second.getByRole('button', { name: en.remove })).toHaveCount(0);
+  await second.close();
+
+  await page.goto('/races');
+  await page.getByRole('searchbox').fill(name.toLowerCase());
+  await page.getByRole('link', { name: new RegExp(updated) }).click();
+  await expect(page.getByText('Start interval · 30 s')).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: en.remove }).click();
+  await expect(page).toHaveURL('/races');
+  await expect(page.getByText(updated)).toHaveCount(0);
+});
