@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Ellipsis, Undo2 } from 'lucide-react';
+import { Ellipsis, Flag, Undo2 } from 'lucide-react';
 import { elapsed } from '../board/format';
 import type { Dispatch, Rider, Run } from '../board/types';
 import type { Station } from '../race';
@@ -20,7 +20,7 @@ function TimeOnTrack({ start, now }: { start: number; now: () => number }) {
     const timer = window.setInterval(() => setTime(now()), 100);
     return () => window.clearInterval(timer);
   }, [now]);
-  return <span className="font-mono text-lg text-gold">{elapsed(time - start)}</span>;
+  return elapsed(time - start);
 }
 
 export function OnTrack({ station, riders, runs, dispatch, now }: Props) {
@@ -45,7 +45,46 @@ export function OnTrack({ station, riders, runs, dispatch, now }: Props) {
     }
   }
 
-  if (station === 'solo' && !last) return null;
+  if (station === 'solo') {
+    if (!last) return null;
+    const rider = riders.get(last.riderId)!;
+    const training = last.phase === 'training';
+    return (
+      <section className="panel timing-start" key={last.id}>
+        <div className="flex min-h-11 items-center justify-between gap-2">
+          <span className="eyebrow">{t.track}</span>
+          {training && <span className="muted">#{rider.bib}</span>}
+        </div>
+        <h2>
+          <RiderName rider={rider} run={training ? last.number : undefined} />
+        </h2>
+        <p className="muted">{rider.category}</p>
+        <div className="timing-clock solo-elapsed">
+          <TimeOnTrack start={last.start!} now={now} />
+        </div>
+        <p className="muted mb-4">
+          {t.start} · {clockTime(last.start!)}
+        </p>
+        <TapButton
+          label={t.finish + ' ' + riderLabel(rider)}
+          className="primary timing-tap"
+          now={now}
+          onTap={(at) => dispatch({ type: 'finish', runId: last.id }, at)}
+        >
+          <Flag fill="currentColor" /> {t.finish}
+        </TapButton>
+        <div className="mt-3 flex gap-3">
+          <button className="secondary flex-1" onClick={() => undo(last)}>
+            <Undo2 size={16} /> {t.undoStart}
+          </button>
+          <button className="secondary" onClick={() => dnf(last)}>
+            DNF
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="grid gap-3">
       <h2>
@@ -57,7 +96,9 @@ export function OnTrack({ station, riders, runs, dispatch, now }: Props) {
         const info = (
           <span className="grid min-w-0 text-left">
             <RiderName rider={rider} run={run.phase === 'training' ? run.number : undefined} />
-            <TimeOnTrack start={run.start!} now={now} />
+            <span className="font-mono text-lg text-gold">
+              <TimeOnTrack start={run.start!} now={now} />
+            </span>
           </span>
         );
         return (

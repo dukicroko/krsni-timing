@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeftRight, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeftRight, Play, Timer, Volume2, VolumeX } from 'lucide-react';
 import type { Board, Dispatch } from '../board/types';
 import { waitingRiders } from '../board/engine';
 import { RiderName, RiderPicker, TapButton, riderLabel } from './controls';
@@ -36,6 +36,8 @@ export function Start({ board, interval, now, dispatch, coolingDown, solo, soloA
     );
   }
   if (!rider) return <p className="panel text-center muted">{t.noWaiting}</p>;
+  // Choosing a different rider leaves the rest of the start order intact.
+  const next = waiting.find((item) => item.id !== rider.id);
   const attempt =
     board.phase === 'training'
       ? 1 + board.runs.filter((run) => run.phase === board.phase && run.riderId === rider.id).length
@@ -59,11 +61,13 @@ export function Start({ board, interval, now, dispatch, coolingDown, solo, soloA
     }
   }
 
-  const label = ready ? t.start : t.arm[board.phase];
+  const label = ready ? t.start : t.arm;
   return (
     <section className="panel timing-start">
       <div className="flex items-center justify-between gap-2">
-        <span className="eyebrow">{t.next}</span>
+        <p className="text-left text-sm font-semibold wrap-anywhere">
+          <span className="text-gold">{t.next}:</span> {next?.name ?? '—'}
+        </p>
         <button
           className="timing-icon"
           onClick={sound.toggle}
@@ -77,16 +81,18 @@ export function Start({ board, interval, now, dispatch, coolingDown, solo, soloA
       </h2>
       <p className="muted">{rider.category}</p>
       <div className="timing-clock">{countdown(ready ? sound.seconds : interval)}</div>
-      <p className="muted mb-4">{!ready ? t.interval : sound.seconds < 0 ? t.overtime : t.until}</p>
+      <p className="muted mb-4">
+        {!ready ? t.startHint : sound.seconds < 0 ? t.overtime : t.until}
+      </p>
       <TapButton
         key={(ready ? 'start-' : 'arm-') + rider.id}
         label={label}
-        className="primary timing-tap"
+        className={ready ? 'primary timing-tap' : 'secondary timing-tap timing-arm'}
         now={now}
         onTap={start}
         disabled={coolingDown}
       >
-        <Play fill="currentColor" /> {label}
+        {ready ? <Play fill="currentColor" /> : <Timer />} {label}
       </TapButton>
       <div className="mt-3 flex gap-3">
         <button

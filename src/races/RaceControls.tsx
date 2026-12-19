@@ -14,6 +14,8 @@ export function RaceControls({ sync, screen }: Props) {
   const { board, status, pending, conflicts, otherPending } = sync;
   if (!board.armedAt && !board.locked) return null;
   const step = board.locked ? 'reopen' : board.phase === 'qualification' ? 'finals' : 'lock';
+  // The two stations keep timing until the organizer finalizes from Results.
+  if (screen === 'timing' && sync.latestRace.phones === 2 && step === 'lock') return null;
   const blocked = liveRuns(board).length || board.unassigned.length;
   // A tap made offline can arrive after another organizer locks the results.
   // Let the organizer reopen first, then retry the original tap.

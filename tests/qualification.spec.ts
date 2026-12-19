@@ -50,7 +50,8 @@ test('solo finals run unqualified riders first and publish results until reopene
     await page.goto('/races/' + race.id + '?tab=results');
     page.once('dialog', (dialog) => dialog.accept());
     await button('Prepare finals').click();
-    await button('Start finals').click();
+    await button('Start countdown').click();
+    await expect(page.getByText('Up next: Lea')).toBeVisible();
     for (const rider of ['#3 Maja', '#2 Lea', '#1 Ivo']) {
       await expect(page.getByRole('heading', { name: rider })).toBeVisible();
       await button('Start').click();

@@ -17,9 +17,11 @@ Run a downhill race or training session from a phone. Time a loop on your own or
 1. Choose **Two phones → Race → Single run → Start**. Name the event, choose an interval and tap **Create event**.
 2. The event opens on **Riders**. Tap **Add riders** to search the directory, enter a guest or paste a list. Drag riders into order without changing their race numbers.
 3. Open **Settings** using the gear icon. Save your private organizer code. Share the QR code, link or six-digit station PIN with the finish volunteer. Both phones should show **Synced** before you head out.
-4. Open **Timing → Start race** to begin the countdown. Tap **Start** when the rider actually leaves. The beeps are only a cue.
+4. Open **Timing → Start countdown**. The large name is the rider at the start. **Up next** shows who follows. Tap **Start** when the rider actually leaves. The beeps are only a cue.
 5. At Finish, tap a rider or use **Finish now**. With exactly one rider shown on track, the app assigns the crossing automatically. Otherwise, assign it later. **Reassign finish** moves a crossing time and preserves both starts.
-6. Tap **Stop timing** once all runs are resolved and both phones have synced. Review **Results** overall or by category. Share the public link or download a CSV.
+6. Once all runs are resolved and both phones have synced, choose **Results → Finalize results**. Review the standings overall or by category. Share the public link or download a CSV.
+
+On **One phone**, the same large panel switches from **Start** to **Finish** while the rider is on course. Choose **Stop timing** on the Timing screen after the last lap.
 
 For a **Qualification + Final** race, prepare finals from Results. Riders without a qualifying time start first, followed by the slowest qualifier through to the fastest across all categories. For **Timed training**, each rider rejoins the queue after finishing. Results show every run and rank riders by their best time.
 

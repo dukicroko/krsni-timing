@@ -50,6 +50,11 @@
   text-transform: uppercase;
   letter-spacing: 0.025em;
 }
+.timing .timing-arm {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  font-size: clamp(1.2rem, 6.6vw, 1.65rem);
+}
 .timing-sticky {
   position: sticky;
   top: 0;

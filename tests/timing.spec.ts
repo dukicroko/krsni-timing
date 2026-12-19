@@ -49,8 +49,16 @@ test('two stations keep offline starts and correct an overtake without losing ei
     });
     expect(added.ok()).toBe(true);
     await start.getByRole('link', { name: 'Timing', exact: true }).click();
-    await button(start, 'Start race').click();
+    await button(start, 'Start countdown').click();
     await expect.poll(async () => (await board()).armedAt).not.toBeNull();
+    expect((await board()).runs).toHaveLength(0);
+    await expect(button(start, 'Stop timing')).toHaveCount(0);
+    await expect(start.getByText('Up next: Ivan')).toBeVisible();
+    await button(start, 'Change rider').click();
+    await button(start, '#2 Ivan').click();
+    await expect(start.getByText('Up next: Ana')).toBeVisible();
+    await button(start, 'Change rider').click();
+    await button(start, '#1 Ana').click();
 
     await finish.goto(new URL('/join#' + pin.replace(/\s/g, ''), start.url()).href);
     await button(finish, en.joinAction).click();
@@ -112,6 +120,9 @@ test('two stations keep offline starts and correct an overtake without losing ei
     expect(result.runs.map((run) => run.start)).toEqual(starts);
     expect(result.unassigned).toHaveLength(0);
     await expect(button(finish, 'Stop timing')).toHaveCount(0);
+    await expect(button(start, 'Stop timing')).toHaveCount(0);
+    await start.getByRole('link', { name: 'Results', exact: true }).click();
+    await expect(button(start, 'Finalize results')).toBeEnabled({ timeout: 10_000 });
   } finally {
     await finish.close();
     const deleted = await request.delete(path, {

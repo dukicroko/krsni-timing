@@ -46,7 +46,7 @@ export function SyncWarnings({ sync }: { sync: Sync }) {
     withdraw: riders.withdraw,
     restore: riders.restore,
     reorder: riders.move,
-    arm: timing.arm[sync.board.phase],
+    arm: timing.arm,
     finals: t.prepare,
     lock: t.lock,
     reopen: t.reopen,

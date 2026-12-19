@@ -1,13 +1,8 @@
 import { useLanguage } from '../i18n/language';
 
 const en = {
-  arm: {
-    single: 'Start race',
-    qualification: 'Start qualification',
-    final: 'Start finals',
-    training: 'Start training',
-  },
-  next: 'Next rider',
+  arm: 'Start countdown',
+  next: 'Up next',
   locked: 'This event is closed.',
   failed: 'Could not record this action. Check the rider and connection.',
   change: 'Change rider',
@@ -15,7 +10,7 @@ const en = {
   start: 'Start',
   until: 'Until next start',
   overtime: 'Past target',
-  interval: 'Start interval',
+  startHint: 'Tap Start when the rider leaves.',
   mute: 'Mute countdown',
   enable: 'Enable countdown sound',
   noRiders: 'Waiting for riders',
@@ -46,13 +41,8 @@ const en = {
 };
 
 const hr: typeof en = {
-  arm: {
-    single: 'Pokreni utrku',
-    qualification: 'Pokreni kvalifikacije',
-    final: 'Pokreni finale',
-    training: 'Pokreni trening',
-  },
-  next: 'Sljedeći vozač',
+  arm: 'Pokreni odbrojavanje',
+  next: 'Sljedeći',
   locked: 'Ovaj je događaj završen.',
   failed: 'Radnja nije spremljena. Provjeri vozača i vezu.',
   change: 'Promijeni vozača',
@@ -60,7 +50,7 @@ const hr: typeof en = {
   start: 'Start',
   until: 'Do sljedećeg starta',
   overtime: 'Nakon planiranog starta',
-  interval: 'Razmak između startova',
+  startHint: 'Pritisni Start kada vozač krene.',
   mute: 'Isključi zvuk odbrojavanja',
   enable: 'Uključi zvuk odbrojavanja',
   noRiders: 'Čekamo vozače',

@@ -10,7 +10,7 @@ The start list follows the order riders were added. Bibs start at 1 and can be e
 
 ## Time a run
 
-1. Open **Timing**. Tap **Start race**, **Start qualification**, **Start finals** or **Start training** to begin the first countdown. The default interval is 60 seconds. Choose 30 seconds or enter a custom interval during setup.
+1. Open **Timing** and tap **Start countdown** to begin the first interval. The rider stays at the start until you tap **Start**. The large name is the current rider. **Up next** shows who follows them in the queue. The default interval is 60 seconds. Choose 30 seconds or enter a custom interval during setup.
 2. Use **Change rider** if someone else is ready. Tap **Start** when the rider leaves. The beeps are reminders. Only the tap records a start, even before or after zero. On two phones the next interval begins at that start. On one phone the next rider gets the full interval after the previous rider finishes or is marked DNF.
 3. At the line, tap the rider's finish button. On two phones, **Finish now** saves a crossing immediately. If exactly one rider is shown on course, the crossing goes to that rider. With zero or multiple riders, use **Assign rider** later. Check these matches after a signal loss in case the start list was out of date.
 
@@ -41,4 +41,4 @@ When service returns, each phone retries pending taps with their original timest
 - **Qualification + Final** uses **Prepare finals** to freeze qualification and build a single start list across categories. Riders without a time, including DNS and DNF, go first. Others go slowest to fastest. Ties keep their previous order. Only the final determines the winner.
 - **Timed training** allows repeated runs. A finish or DNF sends that rider to the back of the queue for their next numbered attempt. The best completed run determines rank.
 
-After the final run or training lap, the organizer can choose **Stop timing** on Timing or **Finalize results** on Results. Confirm to end the session and keep the recorded runs. Use **Results → Reopen event** to resume or correct the current stage.
+After the final run or training lap, the organizer can choose **Results → Finalize results**. One-phone events also offer **Stop timing** directly on Timing. Confirm to end the session and keep the recorded runs. Use **Results → Reopen event** to resume or correct the current stage.
