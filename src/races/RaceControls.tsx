@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import { Flag, Lock, LockOpen } from 'lucide-react';
+import { liveRuns } from '../board/engine';
+import type { useBoard } from '../sync/useBoard';
+import { useRaceText } from './labels';
+
+type Props = { sync: ReturnType<typeof useBoard>; onFinals: () => void };
+
+export function RaceControls({ sync, onFinals }: Props) {
+  const t = useRaceText();
+  const [failed, setFailed] = useState(false);
+  const { board, status, pending, conflicts, otherPending } = sync;
+  if (!board.armedAt && !board.locked) return null;
+  const step = board.locked ? 'reopen' : board.phase === 'qualification' ? 'finals' : 'lock';
+  const blocked = liveRuns(board).length || board.unassigned.length;
+  // A tap made offline can arrive after another organizer locks the results.
+  // Let the organizer reopen first, then retry the original tap.
+  const waiting =
+    pending || otherPending || (step !== 'reopen' && conflicts.length) || status !== 'online';
+  const {
+    icon: Icon,
+    label,
+    confirm,
+  } = {
+    reopen: { icon: LockOpen, label: t.reopen, confirm: t.confirmReopen },
+    finals: { icon: Flag, label: t.prepare, confirm: t.confirmFinals },
+    lock: { icon: Lock, label: t.lock, confirm: t.confirmLock },
+  }[step];
+
+  function changeStage() {
+    if (!window.confirm(confirm)) return;
+    if (!sync.dispatch({ type: step })) return setFailed(true);
+    setFailed(false);
+    if (step === 'finals') onFinals();
+  }
+
+  return (
+    <section className="grid gap-2 text-center">
+      <button className="secondary" disabled={!!(blocked || waiting)} onClick={changeStage}>
+        <Icon size={18} />
+        {label}
+      </button>
+      {!!(blocked || waiting) && <p className="muted">{blocked ? t.resolve : t.syncFirst}</p>}
+      {failed && <p role="alert">{t.failed}</p>}
+    </section>
+  );
+}

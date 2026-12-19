@@ -1,0 +1,151 @@
+.timing,
+.timing section {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timing-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.timing-name b {
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+.timing-name small {
+  display: inline-block;
+  color: #c1bfb9;
+  font: 600 0.9rem var(--font-sans);
+}
+
+.timing-start {
+  text-align: center;
+}
+.timing-start .eyebrow {
+  margin-bottom: 0;
+}
+.timing-start h2 {
+  font-size: clamp(2.1rem, 9.5vw, 3rem);
+  margin-bottom: 0.25rem;
+}
+.timing-clock {
+  margin: 0.4rem auto 0;
+  font: 500 clamp(2.7rem, 13vw, 4rem)/1.2 var(--font-mono);
+  color: var(--color-gold);
+}
+.timing-icon {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  color: #d3d0c8;
+}
+.timing-icon:hover {
+  color: var(--color-gold);
+}
+.timing .timing-tap {
+  width: 100%;
+  min-height: 4.5rem;
+  font: 700 1.8rem/1.1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+.timing-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #050505;
+  padding-block: max(0.5rem, env(safe-area-inset-top)) 0.5rem;
+}
+.timing-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem;
+  align-items: stretch;
+  border-radius: 0.9rem;
+  border: 1px solid #494844;
+  background: #121212;
+}
+.timing-info {
+  padding: 0.8rem clamp(0.6rem, 3vw, 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-width: 0;
+  border-radius: 0.9rem 0 0 0.9rem;
+}
+.timing-info .timing-name {
+  font: 700 1.5rem/1.1 var(--font-display);
+}
+.timing-line:active {
+  background: #343025;
+}
+.timing-line strong {
+  padding: 0.65rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  text-transform: uppercase;
+  font: 700 1.2rem/1.1 var(--font-display);
+}
+.timing-card .timing-icon {
+  border-left: 1px solid #373737;
+}
+.timing-result {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  min-height: 3.5rem;
+  border-bottom: 1px solid #353535;
+}
+.timing-result .timing-name {
+  flex: 1;
+}
+.timing-result button {
+  flex-shrink: 0;
+}
+
+.timing-notice {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: max-content;
+  max-width: 90%;
+  border-radius: 0.7rem;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 18px #000b;
+  background: #8ce2a4;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+.timing-notice[role='alert'] {
+  background: #ffab9d;
+}
+
+html:has(.timing-dialog[open]) {
+  overflow: hidden;
+}
+.timing-dialog {
+  color: var(--color-cream);
+  background: #121212;
+  border: 1px solid #494844;
+  border-radius: 1rem;
+  margin: auto;
+  padding: 1rem;
+  width: min(100% - 2rem, 31rem);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.timing-dialog::backdrop {
+  background: #000c;
+}
+.timing-dialog .secondary {
+  overflow-wrap: anywhere;
+}
