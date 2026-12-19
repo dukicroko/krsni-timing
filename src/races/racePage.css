@@ -1,0 +1,72 @@
+.race-day {
+  padding-top: 0.6rem;
+  gap: 1rem;
+}
+.race-day h1 {
+  font-size: clamp(2.15rem, 8vw, 3rem);
+}
+.sync-status,
+.station-swap {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+.station-swap {
+  min-width: 2.75rem;
+}
+.sync-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+.sync-status[data-ready='true'] {
+  color: #93dfb2;
+}
+.race-tabs {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 0.95rem;
+  border: 1px solid #494844;
+  background: #121212;
+}
+.race-tabs a {
+  display: flex;
+  flex: 1;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding-inline: 0.2rem;
+  border-radius: 0.67rem;
+  font-size: 0.95rem;
+  color: #d3d0c8;
+  font-weight: 650;
+}
+.race-tabs a:last-child {
+  flex: 0 0 2.75rem;
+}
+.race-tabs a[aria-current] {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.station-summary {
+  display: grid;
+  gap: 0.2rem;
+}
+.station-summary .eyebrow {
+  margin: 0;
+}
+.station-summary .muted {
+  font-size: 0.85rem;
+}
+@media (max-width: 395px) {
+  .race-tabs a:not(:last-child) svg {
+    display: none;
+  }
+}

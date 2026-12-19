@@ -7,6 +7,7 @@ export type Organizer = {
 };
 
 type CreatedRace = Organizer & { race: Race; ownerToken: string };
+export type StationSession = { station: Station; token: string };
 
 export class ApiError extends Error {
   constructor(public status: number) {
@@ -41,7 +42,9 @@ export const api = {
   list: () => request<Race[]>('/races'),
   get: (id: string) => request<Race>('/races/' + encodeURIComponent(id)),
   create: (setup: RaceSetup) => request<CreatedRace>('/races', 'POST', setup),
-  join: (code: string) => request<{ race: Race; station: Station }>('/join', 'POST', { code }),
+  join: (code: string) => request<StationSession & { race: Race }>('/join', 'POST', { code }),
+  rotatePin: (id: string, code: string) =>
+    request<{ joinCode: string }>('/races/' + id + '/pin', 'POST', undefined, code),
   unlock: (id: string, code: string) =>
     request<{ race: Race; joinCode: string | null }>('/races/' + id + '/unlock', 'POST', { code }),
   edit: (id: string, data: RaceDetails, code: string) =>

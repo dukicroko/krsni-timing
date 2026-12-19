@@ -27,8 +27,12 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   const second = await browser.newPage();
   await second.goto('/');
   await second.getByRole('link', { name: en.join }).click();
-  await second.getByLabel(en.joinCode).fill(joinCode.toLowerCase());
+  await second.getByLabel(en.joinCode).fill(joinCode);
+  await expect(second.getByLabel(en.joinCode)).toHaveValue(joinCode.replace(' ', ''));
   await second.getByRole('button', { name: en.joinAction }).click();
+  await expect(second.getByText('Your station: Finish')).toBeVisible();
+  await second.goto('/');
+  await second.goto(page.url());
   await expect(second.getByText('Your station: Finish')).toBeVisible();
   await expect(second.getByText('Start interval · 45 s')).toBeVisible();
   await expect(second.getByRole('button', { name: en.revealCode })).toHaveCount(0);
@@ -44,6 +48,8 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
 
   await second.getByRole('button', { name: en.edit }).click();
   await second.getByLabel(en.organizerCode).fill(joinCode);
+  await expect(second.getByRole('button', { name: en.unlock })).toBeDisabled();
+  await second.getByLabel(en.organizerCode).fill('B0000001');
   await second.getByRole('button', { name: en.unlock }).click();
   await expect(second.getByRole('alert')).toHaveText(en.wrongCode);
   await second.getByLabel(en.organizerCode).fill(privateCode);

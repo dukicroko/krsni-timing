@@ -12,6 +12,7 @@ import { Races } from './races/Races';
 import { RacePage } from './races/RacePage';
 import { Join } from './races/Join';
 import { api } from './api';
+import { loadRace } from './sync/useBoard';
 
 const router = createBrowserRouter([
   {
@@ -25,7 +26,13 @@ const router = createBrowserRouter([
           { path: 'new/:phones/:choice?/:station?', element: <Setup /> },
           { path: 'join', element: <Join /> },
           { path: 'races', loader: api.list, element: <Races /> },
-          { path: 'races/:id', loader: ({ params }) => api.get(params.id!), element: <RacePage /> },
+          {
+            path: 'races/:id',
+            loader: ({ params }) => loadRace(params.id!),
+            // Screen changes inside an event keep the same live station session.
+            shouldRevalidate: ({ currentParams, nextParams }) => currentParams.id !== nextParams.id,
+            element: <RacePage />,
+          },
           { path: '*', element: <PageError /> },
         ],
       },
@@ -40,3 +47,10 @@ createRoot(document.getElementById('root')!).render(
     </LanguageProvider>
   </StrictMode>,
 );
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const build = new URL(import.meta.url).pathname;
+  navigator.serviceWorker.register('/offline.js?build=' + encodeURIComponent(build)).catch(() => {
+    // Online timing still works in browsers that disallow an offline cache.
+  });
+}

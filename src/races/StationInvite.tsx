@@ -1,60 +1,35 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowLeft, Check, Maximize2, Share2 } from 'lucide-react';
+import { ArrowLeft, Maximize2, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../i18n/language';
-import { useClipboard } from './useClipboard';
+import { errorKey } from '../api';
+import { ShareLink } from './ShareLink';
 import './invitation.css';
 
-function ShareLink({ link }: { link: string }) {
-  const { t } = useLanguage();
-  const { copy, status } = useClipboard(link);
-  const copied = status === 'copied';
+type Props = { code: string; station: 'start' | 'finish'; onRotate: () => Promise<void> };
 
-  async function share() {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: document.title, url: link });
-        return;
-      } catch (error) {
-        // Closing the share sheet should leave the clipboard untouched.
-        if (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-    await copy();
-  }
-
-  return (
-    <div className="grid gap-2">
-      <button className="primary" onClick={share} aria-live="polite">
-        {copied ? <Check size={20} /> : <Share2 size={20} />}
-        {copied ? t.copied : t.shareLink}
-      </button>
-      {status === 'manual' && (
-        <>
-          <input
-            readOnly
-            aria-label={t.inviteLink}
-            onFocus={(e) => e.target.select()}
-            value={link}
-          />
-          <p role="status" className="muted text-center">
-            {t.copyManually}
-          </p>
-        </>
-      )}
-    </div>
-  );
-}
-
-type Props = { code: string; station: 'start' | 'finish' };
-
-export function StationInvite({ code, station }: Props) {
+export function StationInvite({ code, station, onRotate }: Props) {
   const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const link = window.location.origin + '/join#' + code;
   const atStart = station === 'start';
+  const legacy = code.length === 8;
+  const [pending, setPending] = useState(false);
+  const [notice, setNotice] = useState<keyof typeof t>();
+
+  async function rotate() {
+    if (!window.confirm(t.confirmPin)) return;
+    setPending(true);
+    setNotice(undefined);
+    try {
+      await onRotate();
+      setNotice('pinChanged');
+    } catch (reason) {
+      setNotice(errorKey(reason));
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
     <section className="panel grid gap-4">
@@ -73,13 +48,28 @@ export function StationInvite({ code, station }: Props) {
           {t.enlargeQr}
         </span>
       </button>
-      <ShareLink link={link} />
+      <ShareLink key={link} link={link} />
       <div className="flex items-center justify-between gap-3">
-        <span className="muted text-balance">{t.manualJoin}</span>
-        <output className="code text-gold select-all" aria-label={t.joinCode}>
-          {code}
+        <span className="muted text-balance">{legacy ? t.legacyCode : t.manualJoin}</span>
+        <output
+          className="code text-gold select-all whitespace-nowrap"
+          aria-label={legacy ? t.legacyCode : t.joinCode}
+        >
+          {legacy ? code : code.slice(0, 3) + ' ' + code.slice(3)}
         </output>
       </div>
+      <button
+        className="muted flex min-h-11 items-center justify-center gap-2"
+        onClick={rotate}
+        disabled={pending}
+      >
+        <RefreshCw size={16} /> {t.rotatePin}
+      </button>
+      {notice && (
+        <p className="muted text-center" role={notice === 'pinChanged' ? 'status' : 'alert'}>
+          {t[notice]}
+        </p>
+      )}
       <dialog ref={dialog} className="qr-dialog" aria-label={t.invite} aria-describedby="scan-hint">
         <header>
           <button className="back" onClick={() => dialog.current?.close()}>
@@ -87,11 +77,16 @@ export function StationInvite({ code, station }: Props) {
           </button>
         </header>
         <div className="qr-large">
-          <QRCodeSVG value={link} size={640} marginSize={4} title={t.joinCode} />
+          <QRCodeSVG
+            value={link}
+            size={640}
+            marginSize={4}
+            title={legacy ? t.legacyCode : t.joinCode}
+          />
         </div>
         <footer className="grid gap-4 text-center">
           <p id="scan-hint">{atStart ? t.scanStart : t.scanFinish}</p>
-          <ShareLink link={link} />
+          <ShareLink key={link} link={link} />
         </footer>
       </dialog>
     </section>

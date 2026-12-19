@@ -9,14 +9,40 @@ async function createInvite(page: Page, station: 'start' | 'finish') {
   await page.getByLabel(en.name).fill('Station invite ' + crypto.randomUUID().slice(0, 8));
   await page.getByRole('button', { name: en.create }).click();
   await expect(page.getByText(en.saved)).toBeVisible();
-  const code = await page.getByRole('status', { name: en.joinCode }).innerText();
-  return new URL('/join#' + code, page.url()).href;
+  const pin = await page.getByRole('status', { name: en.joinCode }).innerText();
+  expect(pin).toMatch(/^\d{3} \d{3}$/);
+  return new URL('/join#' + pin.replace(' ', ''), page.url()).href;
 }
 
 test.afterEach(async ({ page }) => {
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: en.remove }).click();
   await expect(page).toHaveURL('/races');
+});
+
+test('only confirming PIN replacement changes the invitation', async ({ page }) => {
+  const first = await createInvite(page, 'start');
+  const pin = page.getByRole('status', { name: en.joinCode });
+  const original = await pin.innerText();
+  const rotate = page.getByRole('button', { name: en.rotatePin });
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await rotate.click();
+  await expect(pin).toHaveText(original);
+  page.once('dialog', (dialog) => dialog.accept());
+  await rotate.click();
+  await expect(page.getByText(en.pinChanged)).toBeVisible();
+  await expect(pin).not.toHaveText(original);
+  const replacement = await pin.innerText();
+  await page.reload();
+  await expect(pin).toHaveText(replacement);
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined });
+  });
+  await page.getByRole('button', { name: en.shareLink }).click();
+  await expect(page.getByText(en.copied)).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).not.toBe(first);
+  expect(link).toBe(new URL('/join#' + replacement.replace(' ', ''), page.url()).href);
 });
 
 test('Start can copy the organizer code and share the Finish invite without it', async ({
