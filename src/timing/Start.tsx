@@ -3,7 +3,7 @@ import { ArrowLeftRight, Play, Volume2, VolumeX } from 'lucide-react';
 import type { Board, Dispatch } from '../board/types';
 import { waitingRiders } from '../board/engine';
 import { RiderName, RiderPicker, TapButton, riderLabel } from './controls';
-import { countdown, useCountdown } from './countdown';
+import { countdown, nextStartTarget, useCountdown } from './countdown';
 import { useTimingText } from './language';
 
 type Props = {
@@ -12,30 +12,33 @@ type Props = {
   now: () => number;
   dispatch: Dispatch;
   coolingDown: boolean;
+  solo: boolean;
   soloActive: boolean;
 };
 
-export function Start({ board, interval, now, dispatch, coolingDown, soloActive }: Props) {
+export function Start({ board, interval, now, dispatch, coolingDown, solo, soloActive }: Props) {
   const t = useTimingText();
   const [selected, setSelected] = useState('');
   const [choosing, setChoosing] = useState(false);
   const waiting = waitingRiders(board);
   const rider = waiting.find((item) => item.id === selected) ?? waiting[0];
-  const phaseRuns = board.runs.filter((run) => run.phase === board.phase);
-  const last = phaseRuns.reduce((time, run) => Math.max(time, run.start ?? 0), board.armedAt ?? 0);
   const ready = board.armedAt !== null;
-  const target = ready && rider && !soloActive ? last + interval * 1000 : null;
+  const target = rider && !soloActive ? nextStartTarget(board, interval, solo) : null;
   const sound = useCountdown(target, now);
 
   if (soloActive) return null;
-  if (!rider) {
+  if (!board.riders.length) {
     return (
-      <p className="panel text-center muted">{board.riders.length ? t.noWaiting : t.noRiders}</p>
+      <div className="panel text-center">
+        <p>{t.noRiders}</p>
+        <p className="muted">{t.addRiders}</p>
+      </div>
     );
   }
+  if (!rider) return <p className="panel text-center muted">{t.noWaiting}</p>;
   const attempt =
     board.phase === 'training'
-      ? 1 + phaseRuns.filter((run) => run.riderId === rider.id).length
+      ? 1 + board.runs.filter((run) => run.phase === board.phase && run.riderId === rider.id).length
       : undefined;
 
   function start(at: number) {

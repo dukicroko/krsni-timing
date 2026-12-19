@@ -40,7 +40,9 @@ function Assignment({ board, dispatch, at, crossingId, sourceRunId, close }: Ass
   );
 }
 
-export function FinishNow({ dispatch, now }: { dispatch: Dispatch; now: () => number }) {
+type FinishNowProps = { dispatch: Dispatch; now: () => number; runId?: string };
+
+export function FinishNow({ dispatch, now, runId }: FinishNowProps) {
   const t = useTimingText();
   return (
     <div className="timing-sticky">
@@ -48,7 +50,7 @@ export function FinishNow({ dispatch, now }: { dispatch: Dispatch; now: () => nu
         label={t.capture}
         className="primary timing-tap"
         now={now}
-        onTap={(at) => dispatch({ type: 'finish' }, at)}
+        onTap={(at) => dispatch({ type: 'finish', runId }, at)}
       >
         <Flag fill="currentColor" /> {t.capture}
       </TapButton>

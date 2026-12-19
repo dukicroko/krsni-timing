@@ -1,4 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Board } from '../board/types';
+
+export function nextStartTarget(board: Board, intervalSeconds: number, solo: boolean) {
+  if (board.armedAt === null) return null;
+  let latest = board.armedAt;
+  for (const run of board.runs) {
+    if (run.phase !== board.phase) continue;
+    // On a loop the next rider gets the full interval once the course clears.
+    const anchor = solo ? (run.finish ?? run.dnfAt) : run.start;
+    if (anchor != null) latest = Math.max(latest, anchor);
+  }
+  return latest + intervalSeconds * 1000;
+}
 
 export function countdown(seconds: number) {
   const magnitude = Math.abs(seconds);

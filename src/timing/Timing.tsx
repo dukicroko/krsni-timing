@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { liveRuns } from '../board/engine';
 import type { Board, Dispatch } from '../board/types';
@@ -16,9 +16,10 @@ type Props = {
   station: Station;
   dispatch: Dispatch;
   now: () => number;
+  children?: ReactNode;
 };
 
-export function Timing({ race, board, station, dispatch, now }: Props) {
+export function Timing({ race, board, station, dispatch, now, children }: Props) {
   const t = useTimingText();
   const [coolingDown, setCoolingDown] = useState(false);
   const guard = useRef<number | undefined>(undefined);
@@ -70,14 +71,18 @@ export function Timing({ race, board, station, dispatch, now }: Props) {
           dispatch={record}
           now={now}
           coolingDown={coolingDown}
+          solo={station === 'solo'}
           soloActive={soloActive}
         />
       )}
-      {station === 'finish' && <FinishNow dispatch={record} now={now} />}
+      {station === 'finish' && (
+        <FinishNow dispatch={record} now={now} runId={live.length === 1 ? live[0].id : undefined} />
+      )}
       {(station === 'finish' || (station === 'solo' && board.unassigned.length > 0)) && (
         <Unassigned board={board} dispatch={record} />
       )}
       <OnTrack station={station} riders={riders} runs={live} dispatch={record} now={now} />
+      {children}
       <Recent race={race} board={board} station={station} riders={riders} dispatch={record} />
       {notice && (
         <div role={notice.ok ? 'status' : 'alert'} className="timing-notice">
