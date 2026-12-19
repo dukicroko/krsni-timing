@@ -14,12 +14,12 @@ Run a downhill race or training session from a phone. Time a loop on your own or
 
 ## Try a race
 
-1. Choose **Two phones → Race → Single run → Start**. Name the event, choose an interval and save your private organizer code.
-2. Share the QR code, link or six-digit station PIN with the finish volunteer. Both phones should show **Synced** before you head out.
-3. Open **Riders → Add riders**. Search the directory, enter a guest or paste a list. Drag riders into order without changing their race numbers.
+1. Choose **Two phones → Race → Single run → Start**. Name the event, choose an interval and tap **Create event**.
+2. The event opens on **Riders**. Tap **Add riders** to search the directory, enter a guest or paste a list. Drag riders into order without changing their race numbers.
+3. Open **Settings** using the gear icon. Save your private organizer code. Share the QR code, link or six-digit station PIN with the finish volunteer. Both phones should show **Synced** before you head out.
 4. Open **Timing → Start race** to begin the countdown. Tap **Start** when the rider actually leaves. The beeps are only a cue.
-5. At Finish, tap a rider or use **Finish now** and assign the crossing later. If two riders swap places on the trail, **Reassign finish** moves the exact crossing time and preserves both starts.
-6. Review **Results** overall or by category. Share the public link or download a CSV.
+5. At Finish, tap a rider or use **Finish now**. With exactly one rider shown on track, the app assigns the crossing automatically. Otherwise, assign it later. **Reassign finish** moves a crossing time and preserves both starts.
+6. Tap **Stop timing** once all runs are resolved and both phones have synced. Review **Results** overall or by category. Share the public link or download a CSV.
 
 For a **Qualification + Final** race, prepare finals from Results. Riders without a qualifying time start first, followed by the slowest qualifier through to the fastest across all categories. For **Timed training**, each rider rejoins the queue after finishing. Results show every run and rank riders by their best time.
 
@@ -31,7 +31,7 @@ Clearing browser data can erase unsent taps and access codes. If the browser blo
 
 ## Access and privacy
 
-No account is required. Anyone can create an event and view public start lists and results. Use fictional names when testing. Names, clubs and categories added to an event remain searchable by other organizers, even after the event is deleted.
+No account is required. Anyone can create an event. Visitors opening a race see **Results** and **Settings**. Use **Settings → Edit event** to unlock the organizer tools on another device. Results include rider names, clubs and categories. These details remain searchable by other organizers even after the event is deleted. Use fictional names when testing.
 
 | Access                         | Permissions                                                       |
 | ------------------------------ | ----------------------------------------------------------------- |

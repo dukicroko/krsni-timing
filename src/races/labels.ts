@@ -1,7 +1,9 @@
 import { useLanguage } from '../i18n/language';
 
 const english = {
-  event: 'Event',
+  event: 'Settings',
+  unlockHint: 'Enter the organizer code to manage riders, time the race or edit the event.',
+  stationHint: 'Enter the organizer code to manage riders or edit the event.',
   riders: 'Riders',
   timing: 'Timing',
   results: 'Results',
@@ -30,6 +32,8 @@ const english = {
   swap: 'Switch station',
   prepare: 'Prepare finals',
   lock: 'Finalize results',
+  stop: 'Stop timing',
+  confirmStop: 'Stop timing and finalize results? You can reopen this event from Results.',
   reopen: 'Reopen event',
   confirmFinals:
     'End qualification and prepare the final start list? Check both phones are synced. Riders without a time go first. Qualifying times will be frozen.',
@@ -41,7 +45,10 @@ const english = {
   failed: 'The event changed. Check the latest results and try again.',
 };
 const croatian: typeof english = {
-  event: 'Događaj',
+  event: 'Postavke',
+  unlockHint:
+    'Unesi kod organizatora za uređivanje popisa vozača, mjerenje vremena ili izmjenu događaja.',
+  stationHint: 'Unesi kod organizatora za uređivanje popisa vozača ili izmjenu događaja.',
   riders: 'Vozači',
   timing: 'Mjerenje',
   results: 'Rezultati',
@@ -70,6 +77,9 @@ const croatian: typeof english = {
   swap: 'Promijeni stanicu',
   prepare: 'Pripremi finale',
   lock: 'Zaključi rezultate',
+  stop: 'Zaustavi mjerenje',
+  confirmStop:
+    'Zaustaviti mjerenje i zaključiti rezultate? Događaj možeš ponovno otvoriti u rezultatima.',
   reopen: 'Ponovno otvori događaj',
   confirmFinals:
     'Završiti kvalifikacije i pripremiti startnu listu finala? Provjeri jesu li oba mobitela usklađena. Vozači bez vremena kreću prvi. Rezultati kvalifikacija se zaključavaju.',

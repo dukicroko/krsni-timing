@@ -67,10 +67,6 @@ export const hr: typeof en = {
   legacyCode: 'Kod stanice',
   manualJoin: 'Ili neka ručno unese PIN:',
   codeHint: 'Unesi šesteroznamenkasti PIN koji ti je poslao organizator.',
-  rotatePin: 'Generiraj novi PIN',
-  confirmPin:
-    'Generirati novi PIN? Stara poveznica i QR kod više neće vrijediti. Drugi mobitel morat će se ponovno pridružiti. Prvo sinkroniziraj sva vremena.',
-  pinChanged: 'PIN je promijenjen. Pošalji novi poziv na drugi mobitel.',
   unlock: 'Otključaj uređivanje',
   joinAction: 'Pridruži se stanici',
   joined: 'Uspješno spajanje na stanicu',

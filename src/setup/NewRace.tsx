@@ -15,7 +15,10 @@ export function NewRace({ back, phones, format, station }: Props) {
   async function create(details: RaceDetails) {
     const { race, ...access } = await api.create({ ...details, phones, format, station });
     const persisted = rememberOrganizer(race.id, access);
-    await navigate('/races/' + race.id, { replace: true, state: { created: true, persisted } });
+    await navigate('/races/' + race.id + '?tab=riders', {
+      replace: true,
+      state: { created: true, persisted },
+    });
   }
 
   return (

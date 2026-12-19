@@ -65,10 +65,6 @@ export const en = {
   legacyCode: 'Station code',
   manualJoin: 'Or have him manually enter the PIN:',
   codeHint: 'Enter the 6-digit PIN from the organizer.',
-  rotatePin: 'Generate new PIN',
-  confirmPin:
-    'Generate a new PIN? The old link and QR code will stop working. The other phone will need to rejoin. Sync any pending times first.',
-  pinChanged: 'PIN updated. Share the new invite with the other phone.',
   unlock: 'Unlock editing',
   joinAction: 'Join station',
   joined: 'Station joined',

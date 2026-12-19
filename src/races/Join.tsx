@@ -78,7 +78,10 @@ export function Join() {
   async function join(code: string) {
     const { race, station, token } = await api.join(code);
     const stationPersisted = rememberStation(race.id, { station, token });
-    await navigate('/races/' + race.id, { replace: true, state: { station, stationPersisted } });
+    await navigate('/races/' + race.id + '?tab=timing', {
+      replace: true,
+      state: { station, stationPersisted },
+    });
   }
 
   return (

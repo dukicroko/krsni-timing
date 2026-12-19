@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Eye, EyeOff } from 'lucide-react';
-import { api, type Organizer } from '../api';
+import type { Organizer } from '../api';
 import type { Station } from '../race';
 import { useLanguage } from '../i18n/language';
 import { StationInvite } from './StationInvite';
@@ -32,27 +32,16 @@ function OrganizerCode({ code }: { code: string }) {
 type Props = {
   access: Organizer;
   station: Station;
-  raceId: string;
-  onPinChange: (joinCode: string) => void;
 };
 
-export function Invitation({ access, station, raceId, onPinChange }: Props) {
+export function Invitation({ access, station }: Props) {
   const { t } = useLanguage();
   const [show, setShow] = useState(false);
-
-  async function rotate() {
-    const { joinCode } = await api.rotatePin(raceId, access.organizerCode);
-    onPinChange(joinCode);
-  }
 
   return (
     <>
       {access.joinCode && (
-        <StationInvite
-          station={station === 'start' ? 'finish' : 'start'}
-          code={access.joinCode}
-          onRotate={rotate}
-        />
+        <StationInvite station={station === 'start' ? 'finish' : 'start'} code={access.joinCode} />
       )}
       <section className="panel grid gap-3">
         <h2>{t.organizerCode}</h2>

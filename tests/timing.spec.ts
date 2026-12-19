@@ -28,6 +28,7 @@ test('two stations keep offline starts and correct an overtake without losing ei
   }
 
   try {
+    await start.getByRole('link', { name: 'Settings', exact: true }).click();
     const pin = await start.getByRole('status', { name: en.joinCode }).innerText();
     const riders = ['Ana', 'Ivan'].map((name, index) => ({
       id: crypto.randomUUID(),
@@ -54,6 +55,12 @@ test('two stations keep offline starts and correct an overtake without losing ei
     await finish.goto(new URL('/join#' + pin.replace(/\s/g, ''), start.url()).href);
     await button(finish, en.joinAction).click();
     const capture = button(finish, 'Finish now');
+    await expect(capture).toBeVisible();
+    await finish.getByRole('link', { name: 'Settings', exact: true }).click();
+    await expect(finish.getByRole('link', { name: en.join })).toHaveCount(0);
+    await button(finish, en.edit).click();
+    await expect(finish.getByLabel(en.organizerCode)).toBeVisible();
+    await button(finish, en.back).click();
     await expect(capture).toBeVisible();
 
     // Start can continue manually before the next beep, even with no connection.
@@ -98,11 +105,13 @@ test('two stations keep offline starts and correct an overtake without losing ei
     await expect
       .poll(async () => (await board()).runs.map((run) => run.finish))
       .toEqual([null, first.at]);
-    await button(finish, 'Finish #1 Ana').click();
+    // With only Ana still racing, Finish now can match the crossing immediately.
+    await capture.click();
     await expect.poll(async () => (await board()).runs[0].status).toBe('finished');
     const result = await board();
     expect(result.runs.map((run) => run.start)).toEqual(starts);
     expect(result.unassigned).toHaveLength(0);
+    await expect(button(finish, 'Stop timing')).toHaveCount(0);
   } finally {
     await finish.close();
     const deleted = await request.delete(path, {

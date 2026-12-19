@@ -8,7 +8,11 @@ async function createInvite(page: Page, station: 'start' | 'finish') {
   await page.goto('/new/2/single/' + station);
   await page.getByLabel(en.name).fill('Station invite ' + crypto.randomUUID().slice(0, 8));
   await page.getByRole('button', { name: en.create }).click();
-  await expect(page.getByText(en.saved)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Riders', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   const pin = await page.getByRole('status', { name: en.joinCode }).innerText();
   expect(pin).toMatch(/^\d{3} \d{3}$/);
   return new URL('/join#' + pin.replace(' ', ''), page.url()).href;
@@ -20,29 +24,12 @@ test.afterEach(async ({ page }) => {
   await expect(page).toHaveURL('/races');
 });
 
-test('only confirming PIN replacement changes the invitation', async ({ page }) => {
-  const first = await createInvite(page, 'start');
-  const pin = page.getByRole('status', { name: en.joinCode });
-  const original = await pin.innerText();
-  const rotate = page.getByRole('button', { name: en.rotatePin });
-  page.once('dialog', (dialog) => dialog.dismiss());
-  await rotate.click();
-  await expect(pin).toHaveText(original);
-  page.once('dialog', (dialog) => dialog.accept());
-  await rotate.click();
-  await expect(page.getByText(en.pinChanged)).toBeVisible();
-  await expect(pin).not.toHaveText(original);
-  const replacement = await pin.innerText();
+test('the station invitation stays the same after reloading settings', async ({ page }) => {
+  const invite = await createInvite(page, 'start');
+  await expect(page.getByRole('button', { name: 'Generate new PIN' })).toHaveCount(0);
   await page.reload();
-  await expect(pin).toHaveText(replacement);
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, 'share', { value: undefined });
-  });
-  await page.getByRole('button', { name: en.shareLink }).click();
-  await expect(page.getByText(en.copied)).toBeVisible();
-  const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).not.toBe(first);
-  expect(link).toBe(new URL('/join#' + replacement.replace(' ', ''), page.url()).href);
+  const pin = await page.getByRole('status', { name: en.joinCode }).innerText();
+  expect(new URL('/join#' + pin.replace(' ', ''), page.url()).href).toBe(invite);
 });
 
 test('Start can copy the organizer code and share the Finish invite without it', async ({

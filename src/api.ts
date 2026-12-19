@@ -43,8 +43,6 @@ export const api = {
   get: (id: string) => request<Race>('/races/' + encodeURIComponent(id)),
   create: (setup: RaceSetup) => request<CreatedRace>('/races', 'POST', setup),
   join: (code: string) => request<StationSession & { race: Race }>('/join', 'POST', { code }),
-  rotatePin: (id: string, code: string) =>
-    request<{ joinCode: string }>('/races/' + id + '/pin', 'POST', undefined, code),
   unlock: (id: string, code: string) =>
     request<{ race: Race; joinCode: string | null }>('/races/' + id + '/unlock', 'POST', { code }),
   edit: (id: string, data: RaceDetails, code: string) =>

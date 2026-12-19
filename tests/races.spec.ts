@@ -17,6 +17,9 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await page.getByRole('button', { name: en.create }).click();
 
   await expect(page.getByText(en.saved)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add riders', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: en.edit })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page.locator('time')).toHaveAttribute('datetime', '2026-07-15');
   await expect(page.getByText('Your station: Start')).toBeVisible();
   const joinCode = await page.getByRole('status', { name: en.joinCode }).innerText();
@@ -31,11 +34,13 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await expect(second.getByLabel(en.joinCode)).toHaveValue(joinCode.replace(' ', ''));
   await second.getByRole('button', { name: en.joinAction }).click();
   await expect(second.getByText('Your station: Finish')).toBeVisible();
+  await expect(second.getByRole('button', { name: en.edit })).toHaveCount(0);
   await second.goto('/');
   await second.goto(page.url());
   await expect(second.getByText('Your station: Finish')).toBeVisible();
   await expect(second.getByText('Start interval · 45 s')).toBeVisible();
   await expect(second.getByRole('button', { name: en.revealCode })).toHaveCount(0);
+  await expect(second.getByRole('link', { name: en.join })).toHaveCount(0);
 
   // The first phone changes the interval while the second phone has stale data.
   await page.clock.setFixedTime(new Date('2026-07-16T10:00:00Z'));
@@ -69,9 +74,65 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await page.goto('/races');
   await page.getByRole('searchbox').fill(name.toLowerCase());
   await page.getByRole('link', { name: new RegExp(updated) }).click();
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page.getByText('Start interval · 30 s')).toBeVisible();
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: en.remove }).click();
   await expect(page).toHaveURL('/races');
   await expect(page.getByText(updated)).toHaveCount(0);
+});
+
+test('visitors see results and settings until they unlock the event', async ({ page, request }) => {
+  const name = 'Public results ' + crypto.randomUUID().slice(0, 8);
+  const event = await request.post('/api/races', {
+    data: {
+      name,
+      phones: 1,
+      station: 'solo',
+      format: 'single',
+      intervalSeconds: 30,
+      date: '2026-03-01',
+    },
+  });
+  const { race, organizerCode, ownerToken } = await event.json();
+  const path = '/races/' + race.id;
+  const tab = (name: string) => page.getByRole('link', { name, exact: true });
+  const edit = page.getByRole('button', { name: en.edit });
+  try {
+    await page.goto('/races');
+    await page.getByRole('searchbox').fill(name);
+    await page.getByRole('link', { name: new RegExp(name) }).click();
+    await expect(tab('Results')).toHaveAttribute('aria-current', 'page');
+    await expect(edit).toHaveCount(0);
+    await expect(tab('Riders')).toHaveCount(0);
+    await expect(tab('Timing')).toHaveCount(0);
+    for (const restricted of ['riders', 'timing']) {
+      await page.goto(path + '?tab=' + restricted);
+      await expect(tab('Results')).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('heading', { name: 'Provisional results' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Start list' })).toHaveCount(0);
+    }
+    await page.goto(path);
+    await tab('Settings').click();
+    await expect(page.getByText(/Enter the organizer code/)).toBeVisible();
+    await expect(tab(en.join)).toHaveCount(0);
+    await edit.click();
+    await page.getByLabel(en.organizerCode).fill(organizerCode);
+    await page.getByRole('button', { name: en.unlock }).click();
+    await expect(tab('Timing')).toBeVisible();
+    await expect(tab('Riders')).toBeVisible();
+    await tab('Riders').click();
+    await expect(page.getByRole('button', { name: 'Add riders', exact: true })).toBeVisible();
+    await tab('Settings').click();
+    await edit.click();
+    await expect(page.getByLabel(en.name)).toBeVisible();
+    await page.goBack();
+    await expect(tab('Riders')).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByLabel(en.name)).toHaveCount(0);
+  } finally {
+    const deleted = await request.delete('/api' + path, {
+      headers: { Authorization: 'Bearer ' + ownerToken },
+    });
+    expect(deleted.status()).toBe(204);
+  }
 });

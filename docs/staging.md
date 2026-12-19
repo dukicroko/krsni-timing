@@ -40,10 +40,8 @@ In **Workers & Pages → krsni-timing-dev → Settings → Variables and Secrets
 
 After a push, wait for the Cloudflare deployment to succeed, then refresh both phones. Open **Races** on the Worker's `workers.dev` URL. If the list fails to load, check the `races` table and the `DB` binding.
 
-1. Choose **Two phones → Race → Single run → Start** and create a test event. Save the private eight-character organizer code. It unlocks editing on another device.
+1. Choose **Two phones → Race → Single run → Start** and create a test event. Open **Settings** and save the private eight-character organizer code. It unlocks editing on another device.
 2. On the second phone, scan the QR code, open the invite link or select **Join with PIN** and enter the six-digit station PIN. Check that the station is **Finish**. The invite grants timing access only.
 3. On the first phone, add two fictional riders. Open **Timing**, tap **Start race** and wait for both phones to show **Synced**.
 4. Take Start offline and tap **Start** for each rider. On Finish, tap **Finish now** twice. Reconnect Start. Once the starts arrive, assign the first crossing to the second rider and the other to the first.
 5. Check **Results** on both phones. Try [correcting a finish](timing-rules.md#correct-a-finish) and verify that the start time stays intact. Delete the test event from the creating browser.
-
-If a station invite was shared by mistake, sync both phones before selecting **Generate new PIN**. The old invite and station session stop working. Rejoin using the new invite.

@@ -48,7 +48,7 @@
   color: #d3d0c8;
   font-weight: 650;
 }
-.race-tabs a:last-child {
+.race-tabs .settings-icon {
   flex: 0 0 2.75rem;
 }
 .race-tabs a[aria-current] {
@@ -65,8 +65,25 @@
 .station-summary .muted {
   font-size: 0.85rem;
 }
+.creation-note,
+.creation-note a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.creation-note {
+  justify-content: space-between;
+  margin-block: -0.5rem;
+  font-size: 0.875rem;
+  color: #c1bfb9;
+}
+.creation-note a {
+  min-height: 2.75rem;
+  font-weight: 650;
+  color: var(--color-gold);
+}
 @media (max-width: 395px) {
-  .race-tabs a:not(:last-child) svg {
+  .race-tabs a:not(.settings-icon) svg {
     display: none;
   }
 }
