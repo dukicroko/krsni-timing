@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { Link, Outlet, useLocation, useNavigation, useRouteError } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate, useNavigation, useRouteError } from 'react-router';
 import { useLanguage } from './i18n/language';
 import { errorKey } from './api';
 
@@ -67,6 +67,18 @@ export function Back({ to, label }: { to: string; label: string }) {
     <Link className="back" to={to}>
       <ArrowLeft size={20} /> {label}
     </Link>
+  );
+}
+
+// Only use this for screens entered from inside the app. A direct invite
+// opens without that history, so it gets a link to Home instead.
+export function HistoryBack() {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  return (
+    <button className="back" onClick={() => navigate(-1)}>
+      <ArrowLeft size={20} /> {t.back}
+    </button>
   );
 }
 

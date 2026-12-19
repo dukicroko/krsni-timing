@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { api, errorKey } from '../api';
-import { Back } from '../Layout';
+import { Back, HistoryBack } from '../Layout';
 import { useLanguage } from '../i18n/language';
 import { rememberStation } from './access';
 
@@ -71,7 +71,7 @@ export function CodeForm({ onSubmit, organizer, initialCode = '' }: CodeFormProp
 export function Join() {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
   // A URL fragment keeps the invitation code out of the web server's access logs.
   const invitation = /^#(\d{6}|[A-Z0-9]{8})$/i.test(hash) ? hash.slice(1).toUpperCase() : '';
 
@@ -86,7 +86,7 @@ export function Join() {
 
   return (
     <section className="page">
-      <Back to="/" label={t.home} />
+      {state?.fromEvent ? <HistoryBack /> : <Back to="/" label={t.home} />}
       <h1>{t.join}</h1>
       <CodeForm key={invitation} initialCode={invitation} onSubmit={join} />
     </section>

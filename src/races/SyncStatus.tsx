@@ -15,7 +15,7 @@ export function SyncStatus({ sync }: { sync: Sync }) {
   const text = conflicts.length ? t.check : pending ? pending + ' ' + t.pending : t[status];
   if (status === 'denied')
     return (
-      <Link className="text-gold" to="/join">
+      <Link className="text-gold" to="/join" state={{ fromEvent: true }}>
         {t.denied}
       </Link>
     );

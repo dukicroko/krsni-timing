@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useLoaderData, useLocation, useNavigate } from 'react-router';
-import { ArrowLeft, ArrowLeftRight, ChevronRight, LockKeyhole, Pencil, Trash2 } from 'lucide-react';
+import { ArrowLeftRight, ChevronRight, LockKeyhole, Pencil, Trash2 } from 'lucide-react';
 import { api, errorKey } from '../api';
-import { Back } from '../Layout';
+import { Back, HistoryBack } from '../Layout';
 import { useLanguage } from '../i18n/language';
 import type { Race, RaceDetails, Station } from '../race';
 import { Results } from '../results/Results';
@@ -14,8 +14,8 @@ import {
   forgetOrganizer,
   forgetStation,
   getOrganizer,
-  getStation,
   rememberOrganizer,
+  useStation,
 } from './access';
 import { Invitation } from './Invitation';
 import { CodeForm } from './Join';
@@ -34,7 +34,7 @@ export function RacePage() {
   const navigate = useNavigate();
   const [setup, setSetup] = useState(initial);
   const [access, setAccess] = useState(() => getOrganizer(initial.id));
-  const [session] = useState(() => getStation(initial.id));
+  const session = useStation(initial.id);
   const [view, setView] = useState<Station>();
   const [error, setError] = useState<keyof typeof t>();
   const sync = useBoard(setup, access?.organizerCode ?? session?.token);
@@ -118,8 +118,8 @@ export function RacePage() {
           {access ? <Pencil size={18} /> : <LockKeyhole size={18} />}
           {t.edit}
         </button>
-        {!station && race.phones === 2 && (
-          <Link className="secondary" to="/join">
+        {!session && !access && race.phones === 2 && (
+          <Link className="secondary" to="/join" state={{ fromEvent: true }}>
             {t.join}
           </Link>
         )}
@@ -156,13 +156,7 @@ export function RacePage() {
   return (
     <section className="page race-day">
       <div className="flex items-center justify-between gap-2">
-        {editing ? (
-          <button className="back" onClick={() => navigate(-1)}>
-            <ArrowLeft size={20} /> {t.back}
-          </button>
-        ) : (
-          <Back to="/races" label={t.races} />
-        )}
+        {editing ? <HistoryBack /> : <Back to="/races" label={t.races} />}
         <SyncStatus sync={sync} />
       </div>
       <div>
@@ -183,7 +177,7 @@ export function RacePage() {
       )}
       {!editing && (tab === 'event' || timing) && (
         <div className={timing ? 'station-summary' : 'panel grid gap-2'}>
-          {state?.station && <p className="eyebrow">{t.joined}</p>}
+          {session && (state?.station || tab === 'event') && <p className="eyebrow">{t.joined}</p>}
           {station && (
             <div className="flex items-center justify-between">
               <h2>

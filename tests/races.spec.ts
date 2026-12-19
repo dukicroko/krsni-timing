@@ -136,3 +136,76 @@ test('visitors see results and settings until they unlock the event', async ({ p
     expect(deleted.status()).toBe(204);
   }
 });
+
+test('PIN entry returns to this race and stays hidden after joining', async ({ page, request }) => {
+  const name = 'Station return ' + crypto.randomUUID().slice(0, 8);
+  const event = await request.post('/api/races', {
+    data: {
+      name,
+      phones: 2,
+      station: 'start',
+      format: 'single',
+      intervalSeconds: 60,
+      date: '2026-03-01',
+    },
+  });
+  expect(event.status()).toBe(201);
+  const { race, joinCode, ownerToken } = await event.json();
+  const path = '/races/' + race.id;
+  const link = (name: string) => page.getByRole('link', { name, exact: true });
+  const pin = page.getByLabel(en.joinCode);
+
+  async function expectJoinedSettings() {
+    await expect(link('Settings')).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByText('Your station: Finish')).toBeVisible();
+    await expect(link(en.join)).toHaveCount(0);
+  }
+
+  try {
+    await page.goto(path);
+    await expect(link('Results')).toHaveAttribute('aria-current', 'page');
+    await link('Settings').click();
+    await expect(link(en.join)).toBeVisible();
+    const settings = page.url();
+    for (const back of ['arrow', 'browser']) {
+      await link(en.join).click();
+      await expect(pin).toBeVisible();
+      if (back === 'arrow') await page.getByText(en.back, { exact: true }).click();
+      else await page.goBack();
+      await expect(page).toHaveURL(settings);
+      await expect(link(en.join)).toBeVisible();
+    }
+
+    // Sharing a QR link can open another tab on the same phone.
+    const existing = await page.context().newPage();
+    await existing.goto(settings);
+    await expect(existing.getByRole('link', { name: en.join })).toBeVisible();
+    await link(en.join).click();
+    await pin.fill(joinCode);
+    await page.getByRole('button', { name: en.joinAction }).click();
+    await expect(link('Timing')).toHaveAttribute('aria-current', 'page');
+    await expect(existing.getByText('Your station: Finish')).toBeVisible();
+    await expect(existing.getByRole('link', { name: en.join })).toHaveCount(0);
+    await existing.close();
+    await link('Settings').click();
+    await expectJoinedSettings();
+    await page.getByRole('button', { name: en.edit }).click();
+    await expect(page.getByLabel(en.organizerCode)).toBeVisible();
+    await page.goBack();
+    await expect(link('Timing')).toHaveAttribute('aria-current', 'page');
+
+    await link('Settings').click();
+    await page.reload();
+    await expectJoinedSettings();
+    await link(en.races).click();
+    await page.getByRole('searchbox').fill(name);
+    await page.getByRole('link', { name: new RegExp(name) }).click();
+    await link('Settings').click();
+    await expectJoinedSettings();
+  } finally {
+    const deleted = await request.delete('/api' + path, {
+      headers: { Authorization: 'Bearer ' + ownerToken },
+    });
+    expect(deleted.status()).toBe(204);
+  }
+});
