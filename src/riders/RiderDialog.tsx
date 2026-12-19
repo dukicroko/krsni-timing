@@ -9,7 +9,10 @@ import { makeRiders } from './roster';
 
 const byName = new Intl.Collator('hr');
 
-type Directory = { riders: Profile[]; league: 'connected' | 'unavailable' | 'unconfigured' };
+type Directory = {
+  riders: Profile[];
+  league: 'connected' | 'denied' | 'unavailable' | 'unconfigured';
+};
 type Props = {
   raceId: string;
   token: string;
@@ -117,6 +120,7 @@ export function RiderDialog({ raceId, token, board, dispatch, rider, onClose }: 
           {failed && <p role="alert">{t.changed}</p>}
           {directory === undefined && <p className="muted">{t.loading}</p>}
           {directory?.league === 'connected' && <p className="eyebrow">Kršna Liga</p>}
+          {directory?.league === 'denied' && <p className="muted">{t.leagueDenied}</p>}
           {directory?.league === 'unavailable' && <p className="muted">{t.leagueDown}</p>}
           {directory === null && <p className="muted">{t.directoryError}</p>}
           {full && <p role="alert">{t.limit}</p>}

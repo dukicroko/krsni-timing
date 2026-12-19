@@ -138,7 +138,7 @@ it('imports 100 riders at once and remembers categories independently of event h
 });
 
 it('merges approved league fields and tolerates a league outage', async () => {
-  env.KRSNA_API_KEY = 'test-secret';
+  env.KRSNA_API_KEY = ' test-secret\n';
   const fetchLeague = vi
     .fn()
     .mockResolvedValueOnce(
@@ -160,4 +160,34 @@ it('merges approved league fields and tolerates a league outage', async () => {
   expect(JSON.stringify(response)).not.toContain('private');
   expect(fetchLeague.mock.calls[0][1].headers['x-api-key']).toBe('test-secret');
   expect((await (await call('directory', organizer)).json()).league).toBe('unavailable');
+});
+
+it.each([
+  [302, 'unavailable'],
+  [401, 'denied'],
+  [403, 'denied'],
+  [503, 'unavailable'],
+] as const)('keeps saved riders when the league returns HTTP %i', async (status, expected) => {
+  const saved = { ...rider(1), name: 'Local rider' };
+  await send(command({ type: 'add', riders: [saved] }));
+  env.KRSNA_API_KEY = 'test-secret';
+  const lookup = vi
+    .fn()
+    .mockResolvedValue(
+      new Response('private response', { status, headers: { Location: 'https://other.example/' } }),
+    );
+  vi.stubGlobal('fetch', lookup);
+
+  const directory = await (await call('directory', organizer)).json();
+  expect(lookup).toHaveBeenCalledExactlyOnceWith(
+    'https://krsna-liga.com/api/riders',
+    expect.objectContaining({ redirect: 'manual' }),
+  );
+  expect(directory.league).toBe(expected);
+  expect(directory.riders).toContainEqual({
+    name: saved.name,
+    club: saved.club,
+    category: saved.category,
+  });
+  expect(JSON.stringify(directory)).not.toMatch(/test-secret|private response/);
 });

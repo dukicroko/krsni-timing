@@ -46,27 +46,34 @@ function leagueProfiles(data: unknown): Profile[] {
   return profiles;
 }
 
-async function fetchLeague(apiKey: string) {
-  const response = await fetch('https://krsna-liga.com/api/riders', {
-    headers: { Accept: 'application/json', 'x-api-key': apiKey },
-    signal: AbortSignal.timeout(6000),
-    redirect: 'error',
-  });
-  if (!response.ok) throw new Error('League unavailable');
-  return leagueProfiles(await response.json());
+async function fetchLeague(apiKey?: string) {
+  const key = apiKey?.trim();
+  if (!key) return { status: 'unconfigured', riders: [] };
+  try {
+    const response = await fetch('https://krsna-liga.com/api/riders', {
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': 'KrsniTiming/0.2 (rider directory)',
+        'x-api-key': key,
+      },
+      signal: AbortSignal.timeout(12_000),
+      // Workers supports manual redirects. Never forward the key to another URL.
+      redirect: 'manual',
+    });
+    if (response.status === 401 || response.status === 403) {
+      return { status: 'denied', riders: [] };
+    }
+    if (!response.ok) return { status: 'unavailable', riders: [] };
+    return { status: 'connected', riders: leagueProfiles(await response.json()) };
+  } catch {
+    return { status: 'unavailable', riders: [] };
+  }
 }
 
 export async function directory(db: D1Database, apiKey?: string) {
   const profiles = new Map<string, Profile>();
-  let league = 'unconfigured';
-  if (apiKey) {
-    try {
-      for (const profile of await fetchLeague(apiKey)) profiles.set(riderKey(profile), profile);
-      league = 'connected';
-    } catch {
-      league = 'unavailable';
-    }
-  }
+  const { status: league, riders } = await fetchLeague(apiKey);
+  for (const profile of riders) profiles.set(riderKey(profile), profile);
 
   // Local selections remember category corrections without changing past event results.
   const saved = await db.prepare('SELECT name, club, category FROM rider_directory').all<Profile>();
