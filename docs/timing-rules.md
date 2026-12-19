@@ -1,43 +1,44 @@
 # Downhill timing rules
 
-## What v0.1 covers
+Choose **One phone** for a loop with one rider on course at a time. Choose **Two phones** for separate Start and Finish stations. Several riders can be on course together and finish in any order. Both setups support races and timed training.
 
-Version 0.1 covers setup only. Choose the number of phones first, then Race or Timed Training. For a race, choose Single Run or Qualification + Final. English is the default language, with a switch to Croatian. Enduro is outside v1.
+## Set up the start list
 
-Both phone setups support every format.
+Only the organizer can change the roster. Open **Riders → Add riders** to search saved riders and, when connected, Kršna Liga. Add guests manually, paste one name per line or upload a CSV with name, club and category. Every rider needs a category, including in training. Choose Senior, Junior or E-Bike if one is missing.
 
-- **One phone.** One volunteer starts and finishes one rider at a time on a loop.
-- **Two phones.** The first volunteer chooses Start or Finish and invites the other station by QR code, link or code.
+The start list follows the order riders were added. Bibs start at 1 and can be edited. Drag a handle to move a rider without changing their bib. Once a rider has a recorded attempt, withdraw them to keep their results. Finish any active run or mark it DNF first.
 
-The start interval defaults to 60 seconds. Volunteers can select 30 seconds or enter a custom interval.
+## Time a run
 
-## Planned timing behavior
+1. Open **Timing**. Tap **Start race**, **Start qualification**, **Start finals** or **Start training** to begin the first countdown. The default interval is 60 seconds. Choose 30 seconds or enter a custom interval during setup.
+2. Use **Change rider** if someone else is ready. Tap **Start** when the rider leaves. The beeps are reminders. Only the tap records a start, even before or after zero. A start at 10:01:07 with a 60-second interval sets the next target to 10:02:07.
+3. At the line, tap the rider's finish button. On two phones, **Finish now** saves a crossing immediately, even if the start has yet to sync. Tap once per crossing, then use **Assign rider** to match each time.
 
-### Start on the tap
+Mark **DNS** if a rider did not start or **DNF** if they started but did not finish. **Undo start** requires confirmation. Check the rider and timestamp before confirming.
 
-The countdown and beep are reminders. A volunteer can start any waiting rider early or late. Only the tap records a start. With a 60-second interval, a tap at 10:01:07 sets the next target to 10:02:07.
+## Correct a finish
 
-### Match the finish to the rider
+Suppose bib 12 starts at 10:00 and bib 27 at 10:01. Bib 27 overtakes bib 12. The volunteer accidentally gives bib 12 the 10:04:15.230 finish. Open the options for that finish.
 
-On two phones, several riders can be on course together. Runs can last over three minutes, and riders can overtake. Tap a bib at the crossing or capture the time immediately and assign a bib later.
+- **Reassign finish** moves the exact crossing to bib 27 and returns bib 12 to the course. Both original starts stay intact.
+- **Undo finish** clears that crossing and puts bib 12 back on course with the original 10:00 start. Use this for an accidental tap.
 
-Suppose bib 12 starts at 10:00 and bib 27 at 10:01. Bib 27 passes bib 12. The volunteer accidentally gives bib 12 the 10:04:15.230 finish.
+Correct mistakes before the rider starts another attempt. On a solo loop, correct the finish before starting the next rider.
 
-- **Undo Finish** puts bib 12 back on course with the original 10:00 start.
-- **Reassign Finish** moves the exact 10:04:15.230 crossing to bib 27. Both starts stay intact. Bib 12 remains on course.
+## Work through a signal loss
 
-Mark DNS (did not start) and DNF (did not finish) explicitly.
+Open the event on both phones online and wait for **Synced** before separating. Each phone checks its clock against the server. Reconnect if a clock warning appears. Phone clocks, network conditions and human reaction time limit accuracy.
 
-### Keep both taps through an outage
+During an outage each phone queues its own taps. The other station and spectators see updates after reconnection. Keep the event open, especially if storage is unavailable. Clearing site data can erase unsent taps.
 
-Save each tap on its phone. If Start is offline, Finish must still capture a crossing online before the start arrives. When Start reconnects, match the original times. Repeating the sync must produce just one start and one finish.
+When service returns, each phone retries pending taps with their original timestamps and IDs. Review any conflicts under **Check sync**. Confirm that both phones show **Synced** and resolve active runs and unassigned finishes before preparing finals or finalizing results.
 
-### Rank races and training
+## Rank and publish results
 
-Show overall standings and Senior, Junior and E-Bike standings. Apply no penalties.
+**Results** shows overall standings and a filter for each category. There are no penalties. Share the public results link or export a CSV.
 
-**Single Run.** Each rider gets one race run. The fastest completed run wins.
+- **Single run** gives each rider one attempt. The fastest completed run wins.
+- **Qualification + Final** uses **Prepare finals** to freeze qualification and build a single start list across categories. Riders without a time, including DNS and DNF, go first. Others go slowest to fastest. Ties keep their previous order. Only the final determines the winner.
+- **Timed training** allows repeated runs. A finish or DNF sends that rider to the back of the queue for their next numbered attempt. The best completed run determines rank.
 
-**Qualification + Final.** Riders with DNS, DNF or no qualifying time still enter the final and start first. For the remaining riders, use a single start list across categories, from slowest qualifier to fastest. For example, a Junior who qualified in 4:10 starts before a Senior who qualified in 3:55. Only the final determines the winner.
-
-**Timed Training.** Each rider has unlimited attempts. Bib 12 can start Run 3 while bib 27 is on Run 1. A DNF on Run 3 affects only that attempt. Rank riders by their best completed run.
+The organizer can select **Finalize results** to stop further timing and **Reopen event** to allow corrections to the current stage.

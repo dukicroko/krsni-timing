@@ -1,6 +1,6 @@
 # Deploy the test site
 
-Use this Worker to try event setup on two phones. Anyone with the URL can view the race list and create events. Use fictional names and dates. The staging database is separate from the local database.
+Anyone with the URL can create events and view start lists and results. Use fictional riders when testing. Names, clubs and categories added to events stay searchable by other organizers even after event deletion. Staging and local development use separate databases.
 
 ## Prepare D1 once
 
@@ -8,7 +8,7 @@ Use this Worker to try event setup on two phones. Anyone with the URL can view t
 2. In **Console**, run the contents of [0001_races.sql](../migrations/0001_races.sql) as one statement. It is safe to run again if the table already exists.
 3. Check that `SELECT COUNT(*) FROM races;` returns a count. An empty database returns zero.
 
-This is a manual setup step. Workers Builds deploys application code only. Apply future database migrations separately before deploying code that needs them.
+Workers Builds deploys application code. The Worker creates the three tables in [0002_race_day.sql](../migrations/0002_race_day.sql) on the first request for a board, timing action or rider directory. The statements are safe to repeat and leave existing events intact. This is specific to this migration. Check future migrations for manual steps.
 
 ## Connect GitHub
 
@@ -29,10 +29,21 @@ If the first build fails with `ENOENT` for `/opt/buildhome/repo/package.json`, c
 
 The build runs the project checks and selects the staging environment before Vite generates the deployment configuration. Wrangler reads that configuration when it deploys. Keep the Git connection and build token in Cloudflare.
 
-## Verify the deployment
+## Optional Worker secrets
 
-Open the Worker's `workers.dev` URL and select **Races**. An empty list is fine. If you see a connection error, check the D1 table and the `DB` binding first.
+In **Workers & Pages → krsni-timing-dev → Settings → Variables and Secrets**, add each value as a **Secret** and deploy the change. Keep secrets out of Git, build logs and client code.
 
-On one phone, choose **Two phones → Race → Single run → Start** and create a test event. On the other phone, open the same URL, choose **Join with code** and enter the station code. It should show **Finish**. Remove the test event from the creating browser.
+- `KRSNA_API_KEY` enables the approved Kršna Liga rider lookup. Open **Riders → Add riders** as the organizer to check the list. Saved riders, manual entry and CSV import work without this key.
+- `ADMIN_TOKEN` lets the site administrator delete any event using a bearer token on `DELETE /api/races/:id`. Without it, only the creating browser has the deletion token.
 
-After a push, wait for the deployment to succeed in Cloudflare and refresh both phones.
+## Test with two phones
+
+After a push, wait for the Cloudflare deployment to succeed, then refresh both phones. Open **Races** on the Worker's `workers.dev` URL. If the list fails to load, check the `races` table and the `DB` binding.
+
+1. Choose **Two phones → Race → Single run → Start** and create a test event. Save the private eight-character organizer code. It unlocks editing on another device.
+2. On the second phone, scan the QR code, open the invite link or select **Join with PIN** and enter the six-digit station PIN. Check that the station is **Finish**. The invite grants timing access only.
+3. On the first phone, add two fictional riders. Open **Timing**, tap **Start race** and wait for both phones to show **Synced**.
+4. Take Start offline and tap **Start** for each rider. On Finish, tap **Finish now** twice. Reconnect Start. Once the starts arrive, assign the first crossing to the second rider and the other to the first.
+5. Check **Results** on both phones. Try [correcting a finish](timing-rules.md#correct-a-finish) and verify that the start time stays intact. Delete the test event from the creating browser.
+
+If a station invite was shared by mistake, sync both phones before selecting **Generate new PIN**. The old invite and station session stop working. Rejoin using the new invite.

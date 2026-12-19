@@ -2,15 +2,44 @@
 
 **Downhill mountain bike timing for volunteer crews · by Gaserska Škola**
 
-Set up a downhill race or training session from the trailhead. Use one phone for a loop, or invite a second volunteer to cover the other end of the course. No accounts required.
+Run a downhill race or training session from a phone. Time a loop on your own or invite a second volunteer to cover the other end of the course. Riders can overtake, finish out of order and take multiple training runs. The interface supports English and Croatian.
 
-**v0.1 · Event setup preview** — You can create, join, find, edit and delete events. Rider lists, timing, results and offline recording are still in development. This build requires a connection to the server.
+[Open the test site](https://krsni-timing-dev.dukicroko.workers.dev/) · [Timing guide](docs/timing-rules.md) · [Cloudflare setup](docs/staging.md)
 
 <p align="center">
-  <img src="docs/images/phones.png" width="31%" alt="Choose one phone or two phones" />
-  <img src="docs/images/activity.png" width="31%" alt="Choose a race or timed training" />
-  <img src="docs/images/format.png" width="31%" alt="Choose a single run or qualification and final" />
+  <img src="docs/images/start.png" width="31%" alt="Manual start and countdown for the next rider" />
+  <img src="docs/images/finish.png" width="31%" alt="Finish station with three riders on course" />
+  <img src="docs/images/standings.png" width="31%" alt="Overall results with times and gaps" />
 </p>
+
+## Try a race
+
+1. Choose **Two phones → Race → Single run → Start**. Name the event, choose an interval and save your private organizer code.
+2. Share the QR code, link or six-digit station PIN with the finish volunteer. Both phones should show **Synced** before you head out.
+3. Open **Riders → Add riders**. Search the directory, enter a guest or paste a list. Drag riders into order without changing their race numbers.
+4. Open **Timing → Start race** to begin the countdown. Tap **Start** when the rider actually leaves. The beeps are only a cue.
+5. At Finish, tap a rider or use **Finish now** and assign the crossing later. If two riders swap places on the trail, **Reassign finish** moves the exact crossing time and preserves both starts.
+6. Review **Results** overall or by category. Share the public link or download a CSV.
+
+For a **Qualification + Final** race, prepare finals from Results. Riders without a qualifying time start first, followed by the slowest qualifier through to the fastest across all categories. For **Timed training**, each rider rejoins the queue after finishing. Results show every run and rank riders by their best time.
+
+## On the mountain
+
+Open the event on each phone while connected. The app checks phone clocks against the server and saves taps locally before sending them. During an outage, the stations can keep recording independently. The finish volunteer can capture crossings while waiting for starts to arrive. Leave the tabs open and verify both phones have synced before finalizing results.
+
+Clearing browser data can erase unsent taps and access codes. If the browser blocks storage, unsent taps survive only in the open tab. Hand timing is subject to reaction time and clock error. Test the actual phones before a race.
+
+## Access and privacy
+
+No account is required. Anyone can create an event and view public start lists and results. Use fictional names when testing. Names, clubs and categories added to an event remain searchable by other organizers, even after the event is deleted.
+
+| Access                         | Permissions                                                       |
+| ------------------------------ | ----------------------------------------------------------------- |
+| Station PIN                    | Time the invited station for one event                            |
+| Eight-character organizer code | Manage riders, event settings, both stations, invites and results |
+| Creator's browser              | Also delete the event after confirmation                          |
+
+The Worker can use an optional `KRSNA_API_KEY` to include Kršna Liga riders and an optional `ADMIN_TOKEN` for administrator deletion. Configure these as [Worker secrets](docs/staging.md#optional-worker-secrets). Local development and manual rider entry work without either key.
 
 ## Run locally
 
@@ -22,47 +51,21 @@ npm run db:setup
 npm run dev
 ```
 
-Open the URL Vite prints. The database lives under `.wrangler/` and survives restarts. Run `npm run db:setup` again after pulling new migrations.
+Open the URL Vite prints. The database lives under `.wrangler/` and survives restarts. Run `npm run db:setup` after pulling new migrations. The offline app cache runs only in a built app. For a two-phone trial over HTTPS, see the [staging guide](docs/staging.md).
 
-The default configuration uses local storage for D1. See [Deploy the test site](docs/staging.md) to connect two phones over the internet using a separate Cloudflare Worker and D1 database.
+## How it works
 
-## Try it with two volunteers
+The React client and Cloudflare Worker apply the same TypeScript rules. Each tap has an ID, a timestamp and a race phase. The phone immediately shows its local result. The Worker validates the role and commits the action with the updated race state in one D1 transaction. A repeated request with the same ID cannot count a crossing twice.
 
-1. Choose **Two phones → Race → Qualification + Final → Start**. Pick a name and a start interval. The default is 60 seconds. You can also choose 30 or enter a custom value. The event keeps the creating phone's local date, even after later edits.
-2. Tap **Share link** to send the invite to the second phone, or tap the QR code to enlarge it for scanning. The second phone should join **Finish**. To test in a private browser window, select **Join with code** and enter the station code.
-3. Find the event under **Races**. Try editing with the station code, then with the organizer code. Only the organizer code unlocks editing.
-
-The interface starts in English. Select **HR** to switch to Croatian. The browser remembers the choice.
-
-### Who can change an event?
-
-Event names, dates and setup details are public. Keep personal information out of event names.
-
-| Access            | What it allows                                           |
-| ----------------- | -------------------------------------------------------- |
-| Visitor           | Browse races and create a new event                      |
-| Station code      | Join the other station for one event                     |
-| Organizer code    | Edit the name and interval, and retrieve the invite      |
-| Creator's browser | Edit and permanently delete the event after confirmation |
-
-The station and organizer codes are separate eight-character combinations of uppercase letters and digits. Save the organizer code privately. Only the creating browser receives the deletion token. Clearing site data removes it.
-
-For site administration, the Worker also accepts a server-side `ADMIN_TOKEN` as a bearer token on `DELETE /api/races/:id`. This is optional and disabled by default. Keep it in local `.dev.vars` or a Worker secret. Never put it in client code.
-
-## Find your way around
-
-The React client and the Worker share TypeScript validation. The Worker is the only layer that talks to D1.
-
-| To change…                      | Start here                                                          |
-| ------------------------------- | ------------------------------------------------------------------- |
-| Routes and screen order         | [src/main.tsx](src/main.tsx) and [Setup.tsx](src/setup/Setup.tsx)   |
-| The interval presets or default | [DetailsForm.tsx](src/setup/DetailsForm.tsx)                        |
-| Event fields and validation     | [src/race.ts](src/race.ts)                                          |
-| Labels and translations         | [src/i18n](src/i18n)                                                |
-| Colors, typography and layouts  | [src/style.css](src/style.css) and [setup.css](src/setup/setup.css) |
-| Invitations, search and editing | [src/races](src/races)                                              |
-| HTTP requests and permissions   | [src/api.ts](src/api.ts) and [worker/index.ts](worker/index.ts)     |
-| Database queries and schema     | [worker/races.ts](worker/races.ts) and [migrations](migrations)     |
+| Area                                     | Start here                                        |
+| ---------------------------------------- | ------------------------------------------------- |
+| Event setup, invitations and access      | [src/setup](src/setup) and [src/races](src/races) |
+| Run state, corrections and start order   | [src/board](src/board)                            |
+| Directory search, CSV import and editing | [src/riders](src/riders)                          |
+| Station controls and countdown           | [src/timing](src/timing)                          |
+| Rankings and CSV export                  | [src/results](src/results)                        |
+| Clock checks, local queue and retries    | [src/sync](src/sync)                              |
+| HTTP routes, permissions and storage     | [worker](worker) and [migrations](migrations)     |
 
 ## Verify a change
 
@@ -72,10 +75,6 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The first command checks formatting, lint, validation, the API against an isolated D1 database, TypeScript and the production build. Playwright starts its own server and exercises the mobile setup screens and two independent browser sessions. Apply the local migrations first.
-
-## What comes next
-
-[Downhill timing rules](docs/timing-rules.md) describes the planned behavior for manual starts, overtakes, corrections, offline recovery and rankings. The central rule is simple. **Undoing a finish must preserve the start.**
+The checks cover formatting, lint, unit tests, Worker tests against isolated D1, TypeScript and the production build. Playwright runs the app locally and exercises independent browser sessions, signal loss, finish corrections and the qualification-to-final workflow.
 
 This is an independent implementation inspired by [Kukidiz's Kršni Timing prototype](https://github.com/Kukidiz/Krsni-Timing) and the visual identity of [Kršna Liga](https://krsna-liga.com/). Built with assistance from OpenAI Codex.
