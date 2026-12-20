@@ -51,10 +51,13 @@ test('solo finals run unqualified riders first and publish results until reopene
     page.once('dialog', (dialog) => dialog.accept());
     await button('Prepare finals').click();
     await button('Start countdown').click();
-    await expect(page.getByText('Up next: Lea')).toBeVisible();
-    for (const rider of ['#3 Maja', '#2 Lea', '#1 Ivo']) {
+    const order = ['#3 Maja', '#2 Lea', '#1 Ivo'];
+    for (const [index, rider] of order.entries()) {
+      const next = page.getByText('Up next: ' + (order[index + 1] ?? '—'));
+      await expect(next).toBeVisible();
       await expect(page.getByRole('heading', { name: rider })).toBeVisible();
       await button('Start').click();
+      await expect(next).toBeVisible();
       await button('Finish ' + rider).click();
     }
     await page.getByRole('link', { name: 'Results', exact: true }).click();

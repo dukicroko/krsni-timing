@@ -3,13 +3,14 @@ import { Ellipsis, Flag, Undo2 } from 'lucide-react';
 import { elapsed } from '../board/format';
 import type { Dispatch, Rider, Run } from '../board/types';
 import type { Station } from '../race';
-import { RiderName, TapButton, TimingDialog, clockTime, riderLabel } from './controls';
+import { RiderName, TapButton, TimingDialog, UpNext, clockTime, riderLabel } from './controls';
 import { useTimingText } from './language';
 
 type Props = {
   station: Station;
   riders: Map<string, Rider>;
   runs: Run[];
+  nextRider?: Rider;
   dispatch: Dispatch;
   now: () => number;
 };
@@ -23,7 +24,7 @@ function TimeOnTrack({ start, now }: { start: number; now: () => number }) {
   return elapsed(time - start);
 }
 
-export function OnTrack({ station, riders, runs, dispatch, now }: Props) {
+export function OnTrack({ station, riders, runs, nextRider, dispatch, now }: Props) {
   const t = useTimingText();
   const [selected, setSelected] = useState<string>();
   const current = runs.find((run) => run.id === selected);
@@ -52,13 +53,16 @@ export function OnTrack({ station, riders, runs, dispatch, now }: Props) {
     return (
       <section className="panel timing-start" key={last.id}>
         <div className="flex min-h-11 items-center justify-between gap-2">
-          <span className="eyebrow">{t.track}</span>
-          {training && <span className="muted">#{rider.bib}</span>}
+          <UpNext rider={nextRider} />
+          <span className="eyebrow shrink-0">{t.track}</span>
         </div>
         <h2>
           <RiderName rider={rider} run={training ? last.number : undefined} />
         </h2>
-        <p className="muted">{rider.category}</p>
+        <p className="muted">
+          {training && `#${rider.bib} · `}
+          {rider.category}
+        </p>
         <div className="timing-clock solo-elapsed">
           <TimeOnTrack start={last.start!} now={now} />
         </div>

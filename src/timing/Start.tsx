@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ArrowLeftRight, Play, Timer, Volume2, VolumeX } from 'lucide-react';
-import type { Board, Dispatch } from '../board/types';
-import { waitingRiders } from '../board/engine';
-import { RiderName, RiderPicker, TapButton, riderLabel } from './controls';
+import type { Board, Dispatch, Rider } from '../board/types';
+import { RiderName, RiderPicker, TapButton, UpNext, riderLabel } from './controls';
 import { countdown, nextStartTarget, useCountdown } from './countdown';
 import { useTimingText } from './language';
 
 type Props = {
   board: Board;
+  waiting: Rider[];
   interval: number;
   now: () => number;
   dispatch: Dispatch;
@@ -16,11 +16,19 @@ type Props = {
   soloActive: boolean;
 };
 
-export function Start({ board, interval, now, dispatch, coolingDown, solo, soloActive }: Props) {
+export function Start({
+  board,
+  waiting,
+  interval,
+  now,
+  dispatch,
+  coolingDown,
+  solo,
+  soloActive,
+}: Props) {
   const t = useTimingText();
   const [selected, setSelected] = useState('');
   const [choosing, setChoosing] = useState(false);
-  const waiting = waitingRiders(board);
   const rider = waiting.find((item) => item.id === selected) ?? waiting[0];
   const ready = board.armedAt !== null;
   const target = rider && !soloActive ? nextStartTarget(board, interval, solo) : null;
@@ -65,9 +73,7 @@ export function Start({ board, interval, now, dispatch, coolingDown, solo, soloA
   return (
     <section className="panel timing-start">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-left text-sm font-semibold wrap-anywhere">
-          <span className="text-gold">{t.next}:</span> {next?.name ?? '—'}
-        </p>
+        <UpNext rider={next} />
         <button
           className="timing-icon"
           onClick={sound.toggle}

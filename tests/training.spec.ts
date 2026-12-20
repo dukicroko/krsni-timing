@@ -45,6 +45,7 @@ test('solo training resets after a lap, stops from Timing and can be reopened', 
     await start.click();
     const finish = button(page, 'Finish #1 ' + name);
     await expect(finish).toBeVisible();
+    await expect(page.getByText('Up next: —')).toBeVisible();
     await expect(heading).toHaveCSS('font-size', nameSize);
     expect(await finish.boundingBox()).toMatchObject({ width: size!.width, height: size!.height });
     const stop = button(page, 'Stop timing');

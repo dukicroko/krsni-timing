@@ -17,6 +17,15 @@ export function riderLabel(rider: Rider) {
   return '#' + rider.bib + ' ' + rider.name;
 }
 
+export function UpNext({ rider }: { rider?: Rider }) {
+  const t = useTimingText();
+  return (
+    <p className="text-left text-sm font-semibold wrap-anywhere">
+      <span className="text-gold">{t.next}:</span> {rider ? riderLabel(rider) : '—'}
+    </p>
+  );
+}
+
 export function RiderName({ rider, run }: { rider: Rider; run?: number }) {
   const t = useTimingText();
   return (

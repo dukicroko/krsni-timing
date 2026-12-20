@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check } from 'lucide-react';
-import { liveRuns } from '../board/engine';
+import { liveRuns, waitingRiders } from '../board/engine';
 import type { Board, Dispatch } from '../board/types';
 import type { Race, Station } from '../race';
 import { Start } from './Start';
@@ -25,6 +25,7 @@ export function Timing({ race, board, station, dispatch, now, children }: Props)
   const guard = useRef<number | undefined>(undefined);
   const [notice, setNotice] = useState<{ ok: boolean; message: string }>();
   const live = liveRuns(board);
+  const waiting = station === 'finish' ? [] : waitingRiders(board);
   const soloActive = station === 'solo' && live.length > 0;
   const riders = new Map(board.riders.map((rider) => [rider.id, rider]));
 
@@ -67,6 +68,7 @@ export function Timing({ race, board, station, dispatch, now, children }: Props)
         <Start
           key={board.phase}
           board={board}
+          waiting={waiting}
           interval={race.intervalSeconds}
           dispatch={record}
           now={now}
@@ -81,7 +83,14 @@ export function Timing({ race, board, station, dispatch, now, children }: Props)
       {(station === 'finish' || (station === 'solo' && board.unassigned.length > 0)) && (
         <Unassigned board={board} dispatch={record} />
       )}
-      <OnTrack station={station} riders={riders} runs={live} dispatch={record} now={now} />
+      <OnTrack
+        station={station}
+        riders={riders}
+        runs={live}
+        nextRider={waiting[0]}
+        dispatch={record}
+        now={now}
+      />
       {children}
       <Recent race={race} board={board} station={station} riders={riders} dispatch={record} />
       {notice && (
