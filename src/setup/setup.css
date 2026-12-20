@@ -1,0 +1,156 @@
+.step {
+  max-width: 31rem;
+  margin-inline: auto;
+}
+
+.mountains {
+  width: 100%;
+  margin: clamp(1.25rem, 3.5svh, 3rem) auto clamp(1rem, 2.5svh, 1.75rem);
+}
+.step h1 {
+  font-size: clamp(2.1rem, 11.6vw, 3.8rem);
+  margin-bottom: clamp(1.2rem, 3.5svh, 2.25rem);
+}
+.step .back {
+  margin-top: 0.35rem;
+  font-size: 1.08rem;
+}
+.back + .mountains {
+  margin-top: 0.2rem;
+}
+
+.choices,
+.shortcuts {
+  display: grid;
+}
+.choices {
+  gap: 1rem;
+}
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(0.65rem, 3.2vw, 1.35rem);
+  align-items: center;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-radius: 1rem;
+  min-height: clamp(6.7rem, 15svh, 9.5rem);
+  padding: 1.25rem clamp(0.8rem, 4vw, 1.7rem);
+  transition: background-color 150ms;
+}
+.choice:first-child {
+  background: var(--color-gold);
+}
+.choice:hover {
+  background: white;
+}
+.choice:first-child:hover {
+  background: #ffda7c;
+}
+.choice-icon {
+  width: clamp(2.25rem, 12vw, 3.4rem);
+  height: auto;
+}
+.choice strong {
+  display: block;
+  margin-bottom: 0.32rem;
+  font: 700 clamp(1.75rem, 8.85vw, 2.6rem)/1.02 var(--font-display);
+}
+.choice span span {
+  display: block;
+  font-size: clamp(0.95rem, 4.3vw, 1.2rem);
+  line-height: 1.25;
+  font-weight: 550;
+}
+.chevron {
+  width: 1.7rem;
+  height: auto;
+}
+
+.shortcuts,
+.step-hint,
+.trail-hint {
+  margin-top: clamp(2rem, 6svh, 4rem);
+}
+.trail-hint {
+  text-align: center;
+  font-size: 1.08rem;
+}
+.trail-hint img {
+  width: min(94%, 22rem);
+  margin: 0 auto 0.7rem;
+}
+.shortcuts a,
+.step-hint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.shortcuts a {
+  min-height: 4.6rem;
+  border-top: 1px solid #454543;
+}
+.shortcuts a:last-child {
+  border-bottom: 1px solid #454543;
+}
+.shortcuts a svg:first-child {
+  width: 1.7rem;
+  height: auto;
+}
+.shortcuts a svg:last-child {
+  margin-left: auto;
+}
+.step-hint {
+  justify-content: center;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #d3d0c8;
+}
+.step-hint svg {
+  color: var(--color-gold);
+  width: 2rem;
+  height: auto;
+}
+
+@media (max-height: 740px) {
+  .shortcuts,
+  .step-hint,
+  .trail-hint {
+    margin-top: 1.5rem;
+  }
+  .shortcuts a {
+    min-height: 3.6rem;
+  }
+}
+
+@media (min-width: 820px) {
+  .step {
+    max-width: none;
+  }
+  .step h1 {
+    font-size: clamp(3.2rem, 5vw, 4.4rem);
+  }
+  .mountains {
+    height: clamp(8rem, 22svh, 15rem);
+  }
+  .choices,
+  .shortcuts {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .choice {
+    min-height: 10rem;
+  }
+  .shortcuts,
+  .step-hint {
+    margin-top: 2.4rem;
+  }
+  .shortcuts a {
+    padding-inline: 0.4rem;
+  }
+  .shortcuts a:last-child {
+    border-bottom: 0;
+  }
+}

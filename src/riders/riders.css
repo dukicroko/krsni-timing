@@ -1,0 +1,127 @@
+.rider-dialog {
+  width: min(36rem, 100% - 1.25rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0 clamp(0.85rem, 4vw, 1.5rem) 1.25rem;
+  color: var(--color-cream);
+  background: #121212;
+  border: 1px solid #494844;
+  border-radius: 1rem;
+  overscroll-behavior: contain;
+}
+.rider-dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+html:has(.rider-dialog[open]) {
+  overflow: hidden;
+}
+.rider-dialog header {
+  position: sticky;
+  top: 0;
+  background: #121212;
+  padding-block: 0.875rem;
+  z-index: 1;
+}
+.rider-dialog header .primary {
+  min-height: 2.75rem;
+  font-size: 1rem;
+  padding-inline: 0.85rem;
+}
+
+.rider-rows {
+  overscroll-behavior: contain;
+}
+.rider-rows > li {
+  border-block-end: 1px solid #363532;
+}
+.rider-pick,
+.roster-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 4.5rem;
+  padding-block: 0.6rem;
+}
+.rider-pick {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding-inline: 0.25rem;
+  outline-offset: -2px;
+}
+.rider-pick:disabled {
+  opacity: 0.7;
+}
+.rider-number {
+  font: 600 1.15rem/1.1 var(--font-mono);
+  color: var(--color-gold);
+}
+.roster-row[data-drop='true'] {
+  border-block-end-color: var(--color-gold);
+  background: rgb(248 201 67 / 12%);
+}
+.rider-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 0.65rem;
+  color: #d3d0c8;
+}
+.rider-icon:hover,
+.rider-icon[aria-expanded='true'] {
+  background: #252525;
+  color: var(--color-gold);
+}
+.rider-order {
+  position: relative;
+}
+.rider-grip {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.rider-grip:active {
+  cursor: grabbing;
+}
+.rider-moves {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.65rem;
+  border: 1px solid #494844;
+  background: #252525;
+}
+
+.rider-categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.rider-categories button,
+.rider-select,
+.rider-text {
+  min-width: 0;
+  min-height: 2.75rem;
+  color: var(--color-cream);
+  background: var(--color-ink);
+  border: 1px solid #62605c;
+  border-radius: 0.65rem;
+  font-weight: 600;
+}
+.rider-text {
+  width: 100%;
+  padding: 0.75rem;
+  resize: vertical;
+  font-weight: 400;
+}
+.rider-select {
+  flex: none;
+  padding: 0.45rem;
+}
+.rider-categories [aria-pressed='true'] {
+  color: var(--color-ink);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
