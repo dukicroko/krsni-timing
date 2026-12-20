@@ -10,9 +10,11 @@ The start list follows the order riders were added. Bibs start at 1 and can be e
 
 ## Time a run
 
-1. Open **Timing** and tap **Start countdown** to begin the first interval. The rider stays at the start until you tap **Start**. The large name is the current rider. **Up next** shows who follows them in the queue. The default interval is 60 seconds. Choose 30 seconds or enter a custom interval during setup.
+1. On the solo or Start phone, open **Timing** and tap **Start countdown** at the beginning of each stage. The large name is the current rider. **Up next** shows the next rider’s number and name, including during a solo run. A dash means nobody else is waiting. The default interval is 60 seconds. Choose 30 seconds or enter a custom interval during setup.
 2. Use **Change rider** if someone else is ready. Tap **Start** when the rider leaves. The beeps are reminders. Only the tap records a start, even before or after zero. On two phones the next interval begins at that start. On one phone the next rider gets the full interval after the previous rider finishes or is marked DNF.
 3. At the line, tap the rider's finish button. On two phones, **Finish now** saves a crossing immediately. If exactly one rider is shown on course, the crossing goes to that rider. With zero or multiple riders, use **Assign rider** later. Check these matches after a signal loss in case the start list was out of date.
+
+The original Kršni Timing recording supplies five short beeps for the last five seconds and a longer tone at zero. The speaker button mutes or enables the cues. The app caches the recording for offline use.
 
 Mark **DNS** if a rider did not start or **DNF** if they started but did not finish. **Undo start** requires confirmation. Check the rider and timestamp before confirming.
 

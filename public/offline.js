@@ -2,6 +2,7 @@
 // Cache only the app. Each phone saves its event and unsent actions separately.
 const prefix = 'krsni-shell-';
 const cacheName = prefix + new URL(self.location.href).searchParams.get('build');
+const countdownSound = '/start-countdown.mp3';
 
 async function install() {
   const cache = await caches.open(cacheName);
@@ -10,7 +11,7 @@ async function install() {
   const html = await page.clone().text();
   const assets = [...html.matchAll(/"(\/assets\/[^"]+\.(?:js|css))"/g)].map((match) => match[1]);
   if (!assets.length) throw new Error('Missing app assets');
-  await cache.addAll([...assets, '/k.svg', '/mountains.svg', '/trail.svg']);
+  await cache.addAll([...assets, '/k.svg', '/mountains.svg', '/trail.svg', countdownSound]);
   // The font filenames include build hashes. Read them from the cached CSS
   // so an offline reload keeps the same layout and Croatian characters.
   for (const asset of assets.filter((path) => path.endsWith('.css'))) {
@@ -50,7 +51,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => (response.status >= 500 ? caches.match('/', { cacheName }) : response))
         .catch(() => caches.match('/', { cacheName })),
     );
-  } else if (url.pathname.startsWith('/assets/') || url.pathname.endsWith('.svg')) {
+  } else if (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname.endsWith('.svg') ||
+    url.pathname === countdownSound
+  ) {
     event.respondWith(
       caches.match(request, { cacheName }).then((cached) => cached || fetch(request)),
     );

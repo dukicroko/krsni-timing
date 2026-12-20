@@ -1,6 +1,26 @@
 import { expect, it } from 'vitest';
 import type { Board, Run } from '../board/types';
-import { nextStartTarget } from './countdown';
+import { countdownCue, nextStartTarget } from './countdown';
+
+it('plays the five short beeps from the recording and the long beep at zero', () => {
+  for (let seconds = 5; seconds > 0; seconds--) {
+    expect(countdownCue(seconds * 1000)).toEqual({
+      seconds,
+      delay: 0,
+      offset: 5 - seconds + 0.31,
+      duration: 0.34,
+    });
+  }
+  expect(countdownCue(0)).toEqual({ seconds: 0, delay: 0, offset: 5.31, duration: 0.54 });
+});
+
+it('schedules the next beep just ahead and skips stale or out-of-range cues', () => {
+  expect(countdownCue(1050)).toMatchObject({ seconds: 1, delay: 0.05, offset: 4.31 });
+  expect(countdownCue(-50)).toMatchObject({ seconds: 0, delay: 0 });
+  for (const ms of [10_000, 6_000, 3_500, -300, -1_000]) {
+    expect(countdownCue(ms)).toBeNull();
+  }
+});
 
 const lap: Run = {
   id: 'lap-1',
