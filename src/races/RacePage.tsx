@@ -35,7 +35,11 @@ export function RacePage() {
   const [setup, setSetup] = useState(initial);
   const [access, setAccess] = useState(() => getOrganizer(initial.id));
   const session = useStation(initial.id);
-  const [view, setView] = useState<Station>();
+  // Opening the other station's invite in a second tab must not move the
+  // organizer away from the station they chose when creating the event.
+  const [view, setView] = useState<Station | undefined>(
+    access?.ownerToken && !state?.station ? initial.station : undefined,
+  );
   const [error, setError] = useState<keyof typeof t>();
   const sync = useBoard(setup, access?.organizerCode ?? session?.token);
   const { board, latestRace: race, dispatch } = sync;
@@ -177,7 +181,9 @@ export function RacePage() {
       )}
       {!editing && (tab === 'event' || timing) && (
         <div className={timing ? 'station-summary' : 'panel grid gap-2'}>
-          {session && (state?.station || tab === 'event') && <p className="eyebrow">{t.joined}</p>}
+          {session && station === session.station && (state?.station || tab === 'event') && (
+            <p className="eyebrow">{t.joined}</p>
+          )}
           {station && (
             <div className="flex items-center justify-between">
               <h2>

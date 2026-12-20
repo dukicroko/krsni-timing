@@ -26,6 +26,16 @@ test('a timekeeper joins, an organizer edits and the creator deletes', async ({
   await page.getByRole('button', { name: en.revealCode }).click();
   const privateCode = await page.getByRole('status', { name: en.organizerCode }).innerText();
 
+  // Checking the invite on the creator's own phone should leave their Start tab intact.
+  const invite = await page.context().newPage();
+  await invite.goto('/join#' + joinCode.replace(/\s/g, ''));
+  await invite.getByRole('button', { name: en.joinAction }).click();
+  await expect(invite.getByText('Your station: Finish')).toBeVisible();
+  await expect(page.getByText('Your station: Start')).toBeVisible();
+  await invite.close();
+  await page.reload();
+  await expect(page.getByText('Your station: Start')).toBeVisible();
+
   // A separate browser context has none of the creator's local storage.
   const second = await browser.newPage();
   await second.goto('/');
